@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Admin Access — EWN</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080808;
+  --panel:#111111;
+  --gold:#c9a45c;
+  --gold-light:#e6c98b;
+  --muted:#858585;
+  --line:rgba(201,164,92,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:#f5f1e9;
+  font-family:'DM Sans',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:22px;
+}
+.background{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(201,164,92,.10),transparent 55%),
+    linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+  background-size:auto,45px 45px,45px 45px;
+}
+.container{
+  position:relative;
+  width:100%;
+  max-width:410px;
+}
+.top{
+  text-align:center;
+  margin-bottom:30px;
+}
+.logo{
+  width:62px;
+  height:62px;
+  margin:0 auto 19px;
+  border:1px solid var(--gold);
+  display:grid;
+  place-items:center;
+  color:var(--gold-light);
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  box-shadow:0 0 35px rgba(201,164,92,.10);
+}
+.brand{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:4px;
+  font-weight:700;
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  font-weight:600;
+  margin-top:10px;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:9px;
+  line-height:1.7;
+}
+.panel{
+  background:linear-gradient(145deg,#151515,#0e0e0e);
+  border:1px solid var(--line);
+  padding:29px 25px;
+  box-shadow:0 20px 70px rgba(0,0,0,.35);
+}
+.panel-title{
+  font-size:12px;
+  color:var(--gold);
+  letter-spacing:2px;
+  font-weight:700;
+  margin-bottom:9px;
+}
+.description{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:25px;
+}
+label{
+  display:block;
+  font-size:12px;
+  color:#d8d0c2;
+  margin-bottom:10px;
+}
+.password-wrap{position:relative}
+input{
+  width:100%;
+  background:#090909;
+  border:1px solid #333;
+  outline:none;
+  padding:15px 48px 15px 15px;
+  color:white;
+  font:inherit;
+  font-size:14px;
+  transition:.2s;
+}
+input:focus{border-color:var(--gold)}
+.toggle{
+  position:absolute;
+  right:13px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:11px;
+}
+button.submit{
+  width:100%;
+  margin-top:20px;
+  padding:15px;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#100d07;
+  font:inherit;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  transition:.2s;
+}
+button.submit:hover{
+  background:var(--gold-light);
+}
+button.submit:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+.message{
+  display:none;
+  margin-top:16px;
+  padding:12px;
+  border:1px solid rgba(210,90,90,.3);
+  background:rgba(210,90,90,.07);
+  color:#e5a2a2;
+  font-size:12px;
+  line-height:1.6;
+}
+.back{
+  display:block;
+  text-align:center;
+  margin-top:24px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:12px;
+}
+.back:hover{color:var(--gold)}
+.footer{
+  text-align:center;
+  color:#555;
+  font-size:10px;
+  margin-top:35px;
+  line-height:1.8;
+}
+.loader{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:#080808;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  transition:opacity .5s,visibility .5s;
+}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-mark{
+  width:55px;
+  height:55px;
+  border:1px solid var(--gold);
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font:26px 'Playfair Display',serif;
+  margin-bottom:20px;
+}
+.loader-line{
+  width:120px;
+  height:2px;
+  background:#292929;
+  overflow:hidden;
+}
+.loader-line:after{
+  content:"";
+  display:block;
+  width:40%;
+  height:100%;
+  background:var(--gold);
+  animation:loading 1s infinite ease-in-out;
+}
+@keyframes loading{
+  from{transform:translateX(-110%)}
+  to{transform:translateX(350%)}
+}
+@media(max-width:420px){
+  h1{font-size:30px}
+  .panel{padding:25px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-mark">E</div>
+  <div class="loader-line"></div>
+</div>
+
+<div class="background"></div>
+
+<main class="container">
+  <header class="top">
+    <div class="logo">E</div>
+    <div class="brand">ERA OF WORLD NATIONS</div>
+    <h1>Admin Access</h1>
+    <p class="subtitle">Official administrative portal<br>Authorized personnel only.</p>
+  </header>
+
+  <section class="panel">
+    <div class="panel-title">ADMINISTRATOR LOGIN</div>
+    <p class="description">
+      Masukkan password administrator untuk mengakses ruang pengelolaan EWN.
+    </p>
+
+    <form id="loginForm">
+      <label for="password">Administrator Password</label>
+      <div class="password-wrap">
+        <input
+          type="password"
+          id="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
+          required
+        >
+        <button class="toggle" type="button" id="togglePassword">SHOW</button>
+      </div>
+
+      <button class="submit" type="submit" id="loginButton">
+        ACCESS ADMIN ROOM
+      </button>
+
+      <div class="message" id="message"></div>
+    </form>
+  </section>
+
+  <a href="index.html" class="back">← Back to Official Website</a>
+
+  <footer class="footer">
+    Official Administrative Portal<br>
+    Era of World Nations © 2026
+  </footer>
+</main>
+
+<script>
+const loader = document.getElementById("loader");
+const form = document.getElementById("loginForm");
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
+window.addEventListener("load", () => {
+  setTimeout(() => loader.classList.add("hide"), 900);
+});
+
+toggle.addEventListener("click", () => {
+  const visible = password.type === "text";
+  password.type = visible ? "password" : "text";
+  toggle.textContent = visible ? "SHOW" : "HIDE";
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  message.style.display = "block";
+  message.textContent = "Sistem autentikasi Supabase belum dihubungkan. Login belum dapat dilakukan.";
+  button.disabled = false;
+  button.textContent = "ACCESS ADMIN ROOM";
+});
+</script>
+
+</body>
+</html>
