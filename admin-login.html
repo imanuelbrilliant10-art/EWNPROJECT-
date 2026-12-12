@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -37,185 +38,77 @@ body{
     linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
   background-size:auto,45px 45px,45px 45px;
 }
-.container{
-  position:relative;
-  width:100%;
-  max-width:410px;
-}
-.top{
-  text-align:center;
-  margin-bottom:30px;
-}
+.container{position:relative;width:100%;max-width:410px}
+.top{text-align:center;margin-bottom:30px}
 .logo{
-  width:62px;
-  height:62px;
-  margin:0 auto 19px;
-  border:1px solid var(--gold);
-  display:grid;
-  place-items:center;
-  color:var(--gold-light);
-  font-family:'Playfair Display',serif;
-  font-size:29px;
-  box-shadow:0 0 35px rgba(201,164,92,.10);
+  width:62px;height:62px;margin:0 auto 19px;
+  border:1px solid var(--gold);display:grid;place-items:center;
+  color:var(--gold-light);font-family:'Playfair Display',serif;
+  font-size:29px;box-shadow:0 0 35px rgba(201,164,92,.10)
 }
-.brand{
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:4px;
-  font-weight:700;
-}
-h1{
-  font-family:'Playfair Display',serif;
-  font-size:35px;
-  font-weight:600;
-  margin-top:10px;
-}
-.subtitle{
-  color:var(--muted);
-  font-size:13px;
-  margin-top:9px;
-  line-height:1.7;
-}
+.brand{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:700}
+h1{font-family:'Playfair Display',serif;font-size:35px;font-weight:600;margin-top:10px}
+.subtitle{color:var(--muted);font-size:13px;margin-top:9px;line-height:1.7}
 .panel{
   background:linear-gradient(145deg,#151515,#0e0e0e);
-  border:1px solid var(--line);
-  padding:29px 25px;
-  box-shadow:0 20px 70px rgba(0,0,0,.35);
+  border:1px solid var(--line);padding:29px 25px;
+  box-shadow:0 20px 70px rgba(0,0,0,.35)
 }
-.panel-title{
-  font-size:12px;
-  color:var(--gold);
-  letter-spacing:2px;
-  font-weight:700;
-  margin-bottom:9px;
-}
-.description{
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.7;
-  margin-bottom:25px;
-}
-label{
-  display:block;
-  font-size:12px;
-  color:#d8d0c2;
-  margin-bottom:10px;
-}
+.panel-title{font-size:12px;color:var(--gold);letter-spacing:2px;font-weight:700;margin-bottom:9px}
+.description{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:25px}
+label{display:block;font-size:12px;color:#d8d0c2;margin-bottom:10px}
 .password-wrap{position:relative}
 input{
-  width:100%;
-  background:#090909;
-  border:1px solid #333;
-  outline:none;
-  padding:15px 48px 15px 15px;
-  color:white;
-  font:inherit;
-  font-size:14px;
-  transition:.2s;
+  width:100%;background:#090909;border:1px solid #333;
+  outline:none;padding:15px 48px 15px 15px;color:white;
+  font:inherit;font-size:14px;transition:.2s
 }
 input:focus{border-color:var(--gold)}
 .toggle{
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  border:0;
-  background:none;
-  color:var(--muted);
-  cursor:pointer;
-  font-size:11px;
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  border:0;background:none;color:var(--muted);cursor:pointer;font-size:11px
 }
 button.submit{
-  width:100%;
-  margin-top:20px;
-  padding:15px;
-  border:1px solid var(--gold);
-  background:var(--gold);
-  color:#100d07;
-  font:inherit;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  cursor:pointer;
-  transition:.2s;
+  width:100%;margin-top:20px;padding:15px;border:1px solid var(--gold);
+  background:var(--gold);color:#100d07;font:inherit;font-size:12px;
+  font-weight:800;letter-spacing:1.5px;cursor:pointer;transition:.2s
 }
-button.submit:hover{
-  background:var(--gold-light);
-}
-button.submit:disabled{
-  opacity:.6;
-  cursor:wait;
-}
+button.submit:hover{background:var(--gold-light)}
+button.submit:disabled{opacity:.6;cursor:wait}
 .message{
-  display:none;
-  margin-top:16px;
-  padding:12px;
+  display:none;margin-top:16px;padding:12px;
   border:1px solid rgba(210,90,90,.3);
-  background:rgba(210,90,90,.07);
-  color:#e5a2a2;
-  font-size:12px;
-  line-height:1.6;
+  background:rgba(210,90,90,.07);color:#e5a2a2;
+  font-size:12px;line-height:1.6;overflow-wrap:anywhere
+}
+.message.success{
+  border-color:rgba(100,180,120,.3);
+  background:rgba(100,180,120,.07);color:#a5d5b1
 }
 .back{
-  display:block;
-  text-align:center;
-  margin-top:24px;
-  color:var(--muted);
-  text-decoration:none;
-  font-size:12px;
+  display:block;text-align:center;margin-top:24px;
+  color:var(--muted);text-decoration:none;font-size:12px
 }
 .back:hover{color:var(--gold)}
-.footer{
-  text-align:center;
-  color:#555;
-  font-size:10px;
-  margin-top:35px;
-  line-height:1.8;
-}
+.footer{text-align:center;color:#555;font-size:10px;margin-top:35px;line-height:1.8}
 .loader{
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:#080808;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-direction:column;
-  transition:opacity .5s,visibility .5s;
+  position:fixed;inset:0;z-index:10;background:#080808;
+  display:flex;justify-content:center;align-items:center;
+  flex-direction:column;transition:opacity .5s,visibility .5s
 }
-.loader.hide{opacity:0;visibility:hidden}
+.loader.hide{opacity:0;visibility:hidden;pointer-events:none}
 .loader-mark{
-  width:55px;
-  height:55px;
-  border:1px solid var(--gold);
-  display:grid;
-  place-items:center;
-  color:var(--gold);
-  font:26px 'Playfair Display',serif;
-  margin-bottom:20px;
+  width:55px;height:55px;border:1px solid var(--gold);
+  display:grid;place-items:center;color:var(--gold);
+  font:26px 'Playfair Display',serif;margin-bottom:20px
 }
-.loader-line{
-  width:120px;
-  height:2px;
-  background:#292929;
-  overflow:hidden;
-}
+.loader-line{width:120px;height:2px;background:#292929;overflow:hidden}
 .loader-line:after{
-  content:"";
-  display:block;
-  width:40%;
-  height:100%;
-  background:var(--gold);
-  animation:loading 1s infinite ease-in-out;
+  content:"";display:block;width:40%;height:100%;
+  background:var(--gold);animation:loading 1s infinite ease-in-out
 }
-@keyframes loading{
-  from{transform:translateX(-110%)}
-  to{transform:translateX(350%)}
-}
-@media(max-width:420px){
-  h1{font-size:30px}
-  .panel{padding:25px 20px}
-}
+@keyframes loading{from{transform:translateX(-110%)}to{transform:translateX(350%)}}
+@media(max-width:420px){h1{font-size:30px}.panel{padding:25px 20px}}
 </style>
 </head>
 <body>
@@ -244,13 +137,9 @@ button.submit:disabled{
     <form id="loginForm">
       <label for="password">Administrator Password</label>
       <div class="password-wrap">
-        <input
-          type="password"
-          id="password"
+        <input type="password" id="password"
           placeholder="Masukkan password"
-          autocomplete="current-password"
-          required
-        >
+          autocomplete="current-password" required>
         <button class="toggle" type="button" id="togglePassword">SHOW</button>
       </div>
 
@@ -258,7 +147,7 @@ button.submit:disabled{
         ACCESS ADMIN ROOM
       </button>
 
-      <div class="message" id="message"></div>
+      <div class="message" id="message" role="alert" aria-live="polite"></div>
     </form>
   </section>
 
@@ -271,6 +160,10 @@ button.submit:disabled{
 </main>
 
 <script>
+const SUPABASE_URL = "https://zyjilijnhhaaezlieduo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_54hAtt9VSX14VWZ-uQO6Fw__NRqe8Tk";
+const FUNCTION_URL = SUPABASE_URL + "/functions/v1/admin-login";
+
 const loader = document.getElementById("loader");
 const form = document.getElementById("loginForm");
 const password = document.getElementById("password");
@@ -278,23 +171,104 @@ const toggle = document.getElementById("togglePassword");
 const button = document.getElementById("loginButton");
 const message = document.getElementById("message");
 
-window.addEventListener("load", () => {
-  setTimeout(() => loader.classList.add("hide"), 900);
+const TOKEN_KEY = "ewn_admin_token";
+
+function hideLoader(){
+  loader.classList.add("hide");
+}
+
+window.addEventListener("load",()=>{
+  setTimeout(hideLoader,700);
 });
 
-toggle.addEventListener("click", () => {
+setTimeout(hideLoader,4000);
+
+function showMessage(text,type="error"){
+  message.className = "message " + type;
+  message.textContent = text;
+  message.style.display = "block";
+}
+
+function setLoading(active){
+  button.disabled = active;
+  button.textContent = active
+    ? "VERIFYING ACCESS..."
+    : "ACCESS ADMIN ROOM";
+}
+
+async function requestFunction(payload, token=""){
+  const headers = {
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_KEY
+  };
+
+  if(token){
+    headers.Authorization = "Bearer " + token;
+  }
+
+  const response = await fetch(FUNCTION_URL,{
+    method:"POST",
+    headers,
+    body:JSON.stringify(payload)
+  });
+
+  let result;
+  try{
+    result = await response.json();
+  }catch{
+    throw new Error("Server mengirim respons yang tidak valid.");
+  }
+
+  if(!response.ok){
+    throw new Error(result.message || "Autentikasi gagal.");
+  }
+
+  return result;
+}
+
+toggle.addEventListener("click",()=>{
   const visible = password.type === "text";
   password.type = visible ? "password" : "text";
   toggle.textContent = visible ? "SHOW" : "HIDE";
 });
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit",async(event)=>{
   event.preventDefault();
 
-  message.style.display = "block";
-  message.textContent = "Sistem autentikasi Supabase belum dihubungkan. Login belum dapat dilakukan.";
-  button.disabled = false;
-  button.textContent = "ACCESS ADMIN ROOM";
+  const value = password.value;
+
+  if(!value.trim()){
+    showMessage("Masukkan password administrator.");
+    return;
+  }
+
+  setLoading(true);
+  message.style.display = "none";
+
+  try{
+    const result = await requestFunction({
+      action:"login",
+      password:value
+    });
+
+    if(!result.success || !result.token){
+      throw new Error("Login gagal. Silakan coba kembali.");
+    }
+
+    sessionStorage.setItem(TOKEN_KEY,result.token);
+    showMessage("Autentikasi berhasil. Mengalihkan ke Admin Room...","success");
+
+    password.value = "";
+
+    setTimeout(()=>{
+      window.location.replace("admin.html");
+    },700);
+
+  }catch(error){
+    console.error("EWN admin login:",error);
+    showMessage(error.message || "Tidak dapat menghubungi server. Periksa koneksi internet.");
+    setLoading(false);
+  }
 });
 </script>
 
