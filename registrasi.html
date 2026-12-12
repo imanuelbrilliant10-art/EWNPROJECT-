@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0b">
+<title>Country Registration — Era of World Nations</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0b0b0b;
+--panel:#121212;
+--gold:#c9a45c;
+--gold2:#e5c47e;
+--text:#f3f0e9;
+--muted:#99958c;
+--line:#29251d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+min-height:100vh;
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(850px,90%);margin:auto}
+
+/* PAGE LOADING */
+.intro-loader{
+position:fixed;
+inset:0;
+z-index:9999;
+background:#080808;
+display:grid;
+place-items:center;
+transition:opacity .7s,visibility .7s;
+}
+.intro-loader.finished{
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+}
+.intro-content{text-align:center;animation:appear .8s ease}
+.intro-logo{
+width:70px;height:70px;
+border:1px solid var(--gold);
+display:grid;place-items:center;
+margin:0 auto 23px;
+color:var(--gold);
+font:40px Georgia;
+animation:glow 1.4s infinite alternate;
+}
+.intro-title{font-size:12px;letter-spacing:4px;color:var(--gold2)}
+.intro-subtitle{font-size:9px;letter-spacing:3px;color:#777;margin-top:9px}
+.progress{
+width:180px;height:2px;
+background:#29251d;
+margin:27px auto 14px;
+overflow:hidden;
+}
+.progress span{
+display:block;width:40%;height:100%;
+background:var(--gold);
+animation:progress 1.3s infinite ease-in-out;
+}
+.status{font-size:9px;color:#777;letter-spacing:2px}
+@keyframes progress{
+from{transform:translateX(-110%)}
+to{transform:translateX(260%)}
+}
+@keyframes glow{
+from{box-shadow:0 0 5px #c9a45c22}
+to{box-shadow:0 0 25px #c9a45c66}
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* HEADER */
+header{
+border-bottom:1px solid var(--line);
+background:#0b0b0b;
+}
+.nav{
+height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+width:39px;height:39px;
+border:1px solid var(--gold);
+display:grid;place-items:center;
+color:var(--gold);
+font:20px Georgia;
+}
+.brand strong{display:block;font-size:12px;letter-spacing:1.5px}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.back{
+font-size:11px;
+color:var(--gold);
+border:1px solid var(--line);
+padding:11px 15px;
+transition:.2s;
+}
+.back:hover{border-color:var(--gold)}
+
+/* MAIN */
+main{padding:65px 0 85px}
+.heading{margin-bottom:35px}
+.kicker{
+font-size:10px;
+letter-spacing:3px;
+color:var(--gold);
+margin-bottom:13px;
+}
+h1{
+font:clamp(34px,6vw,48px) 'Playfair Display',serif;
+}
+.heading p{
+font-size:13px;
+line-height:1.8;
+color:var(--muted);
+margin-top:13px;
+max-width:570px;
+}
+
+/* FORM */
+.form-card{
+background:var(--panel);
+border:1px solid var(--line);
+padding:30px;
+}
+.form-section{margin-bottom:35px}
+.section-title{
+display:flex;
+align-items:center;
+gap:12px;
+padding-bottom:16px;
+border-bottom:1px solid var(--line);
+margin-bottom:23px;
+}
+.section-number{
+color:var(--gold);
+font:22px Georgia;
+}
+.section-title h2{font-size:15px;font-weight:600}
+.section-title p{font-size:10px;color:var(--muted);margin-top:4px}
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+.field{display:flex;flex-direction:column;gap:9px}
+.field.full{grid-column:1/-1}
+label{
+font-size:11px;
+font-weight:600;
+color:#d6d0c4;
+}
+input,select,textarea{
+width:100%;
+background:#0c0c0c;
+border:1px solid #302c24;
+color:var(--text);
+padding:14px;
+outline:none;
+border-radius:0;
+font-size:12px;
+transition:border .2s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input::placeholder,textarea::placeholder{color:#666}
+select{color:#aaa}
+select option{background:#111;color:white}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+.hint{font-size:10px;color:#777;line-height:1.6}
+
+/* FLAG UPLOAD */
+.upload-box{
+border:1px dashed #51452e;
+background:#0c0c0c;
+padding:23px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
+}
+.upload-box:hover{border-color:var(--gold)}
+.upload-icon{font-size:27px;color:var(--gold);margin-bottom:10px}
+.upload-box strong{font-size:12px;display:block}
+.upload-box span{font-size:10px;color:var(--muted);display:block;margin-top:7px}
+#flagInput{display:none}
+.preview-wrap{
+display:none;
+margin-top:15px;
+border:1px solid var(--line);
+padding:12px;
+background:#0c0c0c;
+}
+.preview-wrap.visible{display:block}
+.preview-wrap img{
+width:100%;
+max-height:190px;
+object-fit:contain;
+}
+.remove-image{
+background:none;
+border:0;
+color:#d68b77;
+font-size:10px;
+margin-top:10px;
+cursor:pointer;
+}
+
+/* NOTICE */
+.notice{
+border:1px solid #59482b;
+background:#17140e;
+padding:17px;
+margin-bottom:25px;
+}
+.notice strong{font-size:11px;color:var(--gold)}
+.notice p{font-size:11px;color:var(--muted);line-height:1.8;margin-top:7px}
+
+/* BUTTONS */
+.actions{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+}
+.submit{
+background:var(--gold);
+color:#111;
+border:0;
+padding:15px 22px;
+font-size:11px;
+font-weight:800;
+letter-spacing:1px;
+cursor:pointer;
+transition:.2s;
+}
+.submit:hover{background:var(--gold2);transform:translateY(-2px)}
+.submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.cancel{
+border:1px solid var(--line);
+color:var(--muted);
+padding:14px 20px;
+font-size:11px;
+}
+.form-message{
+display:none;
+padding:14px;
+margin-top:20px;
+font-size:11px;
+line-height:1.7;
+}
+.form-message.show{display:block}
+.form-message.error{
+border:1px solid #75433a;
+background:#211310;
+color:#e3a89b;
+}
+.form-message.info{
+border:1px solid #59482b;
+background:#17140e;
+color:var(--gold2);
+}
+
+/* FOOTER */
+footer{
+border-top:1px solid var(--line);
+padding:25px 0;
+}
+.footer-inner{
+display:flex;
+justify-content:space-between;
+gap:15px;
+align-items:center;
+}
+footer p{font-size:10px;color:var(--muted);line-height:1.8}
+footer strong{color:var(--gold)}
+
+@media(max-width:600px){
+.nav{height:68px}
+.brand strong{font-size:10px}
+.back{font-size:10px;padding:10px}
+main{padding:45px 0 60px}
+.form-card{padding:20px 16px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.footer-inner{align-items:flex-start;flex-direction:column}
+.actions{align-items:stretch;flex-direction:column}
+.submit,.cancel{text-align:center;width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div class="intro-loader" id="introLoader">
+<div class="intro-content">
+<div class="intro-logo">E</div>
+<div class="intro-title">ERA OF WORLD NATIONS</div>
+<div class="intro-subtitle">COUNTRY REGISTRATION</div>
+<div class="progress"><span></span></div>
+<div class="status">PREPARING REGISTRATION...</div>
+</div>
+</div>
+
+<header>
+<div class="container nav">
+<a href="index.html" class="brand">
+<div class="brand-mark">E</div>
+<div>
+<strong>ERA OF WORLD NATIONS</strong>
+<small>OFFICIAL REGISTRATION</small>
+</div>
+</a>
+<a href="index.html" class="back">← BACK TO HOME</a>
+</div>
+</header>
+
+<main>
+<div class="container">
+
+<div class="heading">
+<div class="kicker">EWΝ — COUNTRY ENROLLMENT</div>
+<h1>Establish Your Nation.</h1>
+<p>
+Formulir resmi pendaftaran negara Era of World Nations.
+Lengkapi informasi berikut dengan benar sebelum mengirimkan
+pengajuan kepada pengelola komunitas.
+</p>
+</div>
+
+<form class="form-card" id="registrationForm">
+
+<!-- COUNTRY INFORMATION -->
+<div class="form-section">
+<div class="section-title">
+<div class="section-number">01</div>
+<div>
+<h2>Country Information</h2>
+<p>Informasi dasar negara yang didaftarkan.</p>
+</div>
+</div>
+
+<div class="form-grid">
+
+<div class="field">
+<label for="country">Nama Negara *</label>
+<input id="country" name="country" type="text" placeholder="Contoh: Republic of..." required maxlength="80">
+</div>
+
+<div class="field">
+<label for="capital">Ibu Kota *</label>
+<input id="capital" name="capital" type="text" placeholder="Nama ibu kota" required maxlength="80">
+</div>
+
+<div class="field">
+<label for="continent">Benua *</label>
+<select id="continent" name="continent" required>
+<option value="">Pilih benua</option>
+<option>Asia</option>
+<option>Europe</option>
+<option>Africa</option>
+<option>North America</option>
+<option>South America</option>
+<option>Oceania</option>
+<option>Antarctica</option>
+</select>
+</div>
+
+<div class="field">
+<label for="government">Sistem Pemerintahan *</label>
+<select id="government" name="government" required>
+<option value="">Pilih sistem pemerintahan</option>
+<option>Republic</option>
+<option>Constitutional Monarchy</option>
+<option>Absolute Monarchy</option>
+<option>Federal Republic</option>
+<option>Parliamentary Republic</option>
+<option>Presidential Republic</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label for="leader">Nama Pemimpin Negara *</label>
+<input id="leader" name="leader" type="text" placeholder="Nama kepala negara" required maxlength="80">
+</div>
+
+<div class="field">
+<label for="population">Populasi (opsional)</label>
+<input id="population" name="population" type="text" placeholder="Contoh: 25 million">
+</div>
+
+</div>
+</div>
+
+<!-- FLAG -->
+<div class="form-section">
+<div class="section-title">
+<div class="section-number">02</div>
+<div>
+<h2>National Flag</h2>
+<p>Unggah bendera resmi negara kamu.</p>
+</div>
+</div>
+
+<div class="field">
+<label>Bendera Negara *</label>
+<label class="upload-box" for="flagInput">
+<div class="upload-icon">＋</div>
+<strong>Pilih gambar bendera</strong>
+<span>Format PNG, JPG, atau WEBP · Maksimal 5 MB</span>
+</label>
+<input id="flagInput" name="flag" type="file" accept="image/png,image/jpeg,image/webp" required>
+
+<div class="preview-wrap" id="previewWrap">
+<img id="flagPreview" alt="Preview bendera negara">
+<button type="button" class="remove-image" id="removeImage">HAPUS GAMBAR</button>
+</div>
+</div>
+</div>
+
+<!-- DESCRIPTION -->
+<div class="form-section">
+<div class="section-title">
+<div class="section-number">03</div>
+<div>
+<h2>Country Description</h2>
+<p>Jelaskan identitas dan informasi negara.</p>
+</div>
+</div>
+
+<div class="form-grid">
+<div class="field full">
+<label for="description">Deskripsi Negara *</label>
+<textarea id="description" name="description" placeholder="Tuliskan sejarah singkat, karakteristik, dan informasi negara..." required maxlength="1500"></textarea>
+</div>
+</div>
+</div>
+
+<!-- APPLICANT -->
+<div class="form-section">
+<div class="section-title">
+<div class="section-number">04</div>
+<div>
+<h2>Applicant Information</h2>
+<p>Informasi anggota yang mengajukan pendaftaran.</p>
+</div>
+</div>
+
+<div class="form-grid">
+
+<div class="field">
+<label for="applicant">Nama Pendaftar *</label>
+<input id="applicant" name="applicant" type="text" placeholder="Nama kamu" required maxlength="80">
+</div>
+
+<div class="field">
+<label for="contact">Kontak WhatsApp / Username *</label>
+<input id="contact" name="contact" type="text" placeholder="Nomor atau username" required maxlength="100">
+</div>
+
+<div class="field full">
+<label for="notes">Catatan Tambahan (opsional)</label>
+<textarea id="notes" name="notes" placeholder="Informasi tambahan untuk pengelola EWN..." maxlength="1000"></textarea>
+</div>
+
+</div>
+</div>
+
+<div class="notice">
+<strong>INFORMASI PENDAFTARAN</strong>
+<p>
+Pengajuan negara akan diperiksa oleh pengelola EWN.
+Mengisi formulir ini belum berarti negara kamu otomatis diterima.
+Pastikan semua informasi yang diberikan benar.
+</p>
+</div>
+
+<div class="actions">
+<a href="index.html" class="cancel">CANCEL</a>
+<button type="submit" class="submit" id="submitButton">SUBMIT REGISTRATION ↗</button>
+</div>
+
+<div class="form-message" id="formMessage" role="status"></div>
+
+</form>
+</div>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<div class="brand">
+<div class="brand-mark">E</div>
+<div>
+<strong>ERA OF WORLD NATIONS</strong>
+<small>OFFICIAL WEBSITE</small>
+</div>
+</div>
+<p>
+Created by <strong>Chris — Founder & Owner of Era of World Nations.</strong><br>
+© 2026 Era of World Nations. All rights reserved.
+</p>
+</div>
+</footer>
+
+<script>
+const introLoader=document.getElementById('introLoader');
+
+window.addEventListener('load',()=>{
+setTimeout(()=>{
+introLoader.classList.add('finished');
+},1300);
+});
+
+/* FLAG PREVIEW */
+const flagInput=document.getElementById('flagInput');
+const flagPreview=document.getElementById('flagPreview');
+const previewWrap=document.getElementById('previewWrap');
+const removeImage=document.getElementById('removeImage');
+
+flagInput.addEventListener('change',()=>{
+const file=flagInput.files[0];
+
+if(!file)return;
+
+const allowedTypes=['image/png','image/jpeg','image/webp'];
+
+if(!allowedTypes.includes(file.type)){
+alert('Format gambar harus PNG, JPG, atau WEBP.');
+flagInput.value='';
+return;
+}
+
+if(file.size>5*1024*1024){
+alert('Ukuran gambar maksimal 5 MB.');
+flagInput.value='';
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=event=>{
+flagPreview.src=event.target.result;
+previewWrap.classList.add('visible');
+};
+
+reader.readAsDataURL(file);
+});
+
+removeImage.addEventListener('click',()=>{
+flagInput.value='';
+flagPreview.removeAttribute('src');
+previewWrap.classList.remove('visible');
+});
+
+/* FORM VALIDATION */
+const form=document.getElementById('registrationForm');
+const submitButton=document.getElementById('submitButton');
+const formMessage=document.getElementById('formMessage');
+
+form.addEventListener('submit',event=>{
+event.preventDefault();
+
+if(!form.reportValidity())return;
+
+const file=flagInput.files[0];
+
+if(!file){
+flagInput.focus();
+return;
+}
+
+formMessage.className='form-message show info';
+formMessage.textContent=
+'Formulir sudah terisi dan lolos pemeriksaan dasar. Namun, database Supabase belum dihubungkan. Pendaftaran belum dikirim atau disimpan.';
+
+formMessage.scrollIntoView({
+behavior:'smooth',
+block:'center'
+});
+});
+</script>
+
+</body>
+  </html>
+             
