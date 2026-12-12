@@ -136,6 +136,7 @@ const SUPABASE_URL='https://zyjilijnhhaaezlieduo.supabase.co';
 const SUPABASE_KEY='sb_publishable_54hAtt9VSX14VWZ-uQO6Fw__NRqe8Tk';
 const FUNCTION_URL=SUPABASE_URL+'/functions/v1/quick-function';
 const TOKEN_KEY='ewn_admin_token';
+
 let token=sessionStorage.getItem(TOKEN_KEY)||'';
 let page='dashboard';
 let cache={};
@@ -146,10 +147,20 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 async function api(action,data={}){
 const headers={'Content-Type':'application/json','apikey':SUPABASE_KEY};
 if(token)headers.Authorization='Bearer '+token;
-const res=await fetch(FUNCTION_URL,{method:'POST',headers,body:JSON.stringify({action,...data})});
+
+const res=await fetch(FUNCTION_URL,{
+method:'POST',
+headers,
+body:JSON.stringify({action,...data})
+});
+
 let out;
-try{out=await res.json()}catch{throw new Error('Respons server bukan JSON. Periksa quick-function.')}
-if(!res.ok||out.success===false)throw new Error(out.error||'Permintaan gagal ('+res.status+')');
+try{out=await res.json()}
+catch{throw new Error('Respons server bukan JSON. Periksa quick-function.')}
+
+if(!res.ok||out.success===false)
+throw new Error(out.error||'Permintaan gagal ('+res.status+')');
+
 return out;
 }
 
@@ -247,20 +258,22 @@ headers.map(x=>'<th>'+x+'</th>').join('')+
 
 async function dashboard(){
 const r=await api('dashboard');
-const d=r.data;
+const d=r.data||{};
+
 $('content').innerHTML=
 '<div class="stats">'+[
-['Total Negara',d.countries],
-['Registrasi Pending',d.pending],
-['Berita Terbit',d.published],
-['Administrator',d.admins]
-].map(x=>'<div class="stat"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('')+
+['Total Negara',d.countries??0],
+['Registrasi Pending',d.pending??0],
+['Berita Terbit',d.published??0],
+['Administrator',d.admins??0]
+].map(x=>'<div class="stat"><span>'+x[0]+'</span><strong>'+esc(x[1])+'</strong></div>').join('')+
 '</div><div class="panel"><div class="panelhead"><h2>Ringkasan Sistem</h2><span class="tag">LIVE DATABASE</span></div><p class="muted">Data diambil langsung dari database Supabase EWN.</p><div class="actions"><button class="btn" onclick="loadPage(\'registrations\')">Periksa Registrasi</button><button class="btn" onclick="loadPage(\'countries\')">Kelola Negara</button><button class="btn" onclick="loadPage(\'news\')">Kelola Berita</button></div></div>';
 }
 
 async function countries(){
 const r=await api('countries_list');
 cache.countries=r.data||[];
+
 const rows=cache.countries.map(x=>
 '<tr><td><b>'+esc(x.country_name)+'</b></td><td>'+esc(x.capital)+'</td><td>'+esc(x.continent)+'</td><td><span class="tag '+esc(x.status)+'">'+esc(x.status)+'</span></td><td><div class="actions"><button class="btn" onclick="editCountry(\''+x.id+'\')">Edit</button><button class="btn danger" onclick="deleteCountry(\''+x.id+'\')">Hapus</button></div></td></tr>'
 );
@@ -286,7 +299,7 @@ e.preventDefault();
 const data=Object.fromEntries(new FormData(e.target));
 data.population=data.population?Number(data.population):null;
 try{
-await api('country_create',{data});
+await api('countries_create',{data});
 msg('Negara berhasil ditambahkan.');
 countries();
 }catch(err){msg(err.message,true)}
@@ -296,16 +309,40 @@ countries();
 window.editCountry=async id=>{
 const x=cache.countries.find(a=>a.id===id);
 if(!x)return;
+
 const name=prompt('Nama negara',x.country_name);
 if(name===null)return;
 const capital=prompt('Ibu kota',x.capital);
 if(capital===null)return;
 const continent=prompt('Benua',x.continent);
 if(continent===null)return;
+const government_system=prompt('Sistem pemerintahan',x.government_system||'');
+if(government_system===null)return;
 const leader=prompt('Pemimpin',x.leader||'');
+if(leader===null)return;
+const population=prompt('Populasi',x.population??'');
+if(population===null)return;
+const flag_path=prompt('Path bendera',x.flag_path||'');
+if(flag_path===null)return;
+const description=prompt('Deskripsi',x.description||'');
+if(description===null)return;
 const status=prompt('Status: published atau draft',x.status)||x.status;
+
 try{
-await api('country_update',{id,data:{country_name:name,capital,continent,leader,status}});
+await api('countries_update',{
+id,
+data:{
+country_name:name,
+capital,
+continent,
+government_system,
+leader,
+population:population?Number(population):null,
+flag_path,
+description,
+status
+}
+});
 msg('Negara diperbarui.');
 countries();
 }catch(e){msg(e.message,true)}
@@ -314,7 +351,7 @@ countries();
 window.deleteCountry=async id=>{
 if(!confirm('Hapus negara ini?'))return;
 try{
-await api('country_delete',{id});
+await api('countries_delete',{id});
 msg('Negara dihapus.');
 countries();
 }catch(e){msg(e.message,true)}
@@ -323,11 +360,13 @@ countries();
 async function registrations(){
 const r=await api('registrations_list');
 cache.registrations=r.data||[];
+
 const rows=cache.registrations.map(x=>
 '<tr><td><b>'+esc(x.country_name)+'</b><div class="muted">'+esc(x.capital)+'</div></td><td>'+esc(x.applicant_name)+'</td><td>'+esc(x.continent)+'</td><td><span class="tag '+esc(x.status)+'">'+esc(x.status)+'</span></td><td>'+new Date(x.created_at).toLocaleDateString('id-ID')+'</td><td><div class="actions">'+
 (x.status==='pending'?'<button class="btn" onclick="reviewReg(\''+x.id+'\',\'approved\')">Setujui</button><button class="btn danger" onclick="reviewReg(\''+x.id+'\',\'rejected\')">Tolak</button>':'<button class="btn ghost" onclick="viewReg(\''+x.id+'\')">Detail</button>')+
 '</div></td></tr>'
 );
+
 $('content').innerHTML='<div class="panel"><div class="panelhead"><h2>Permohonan Negara</h2><span class="tag">'+cache.registrations.length+' DATA</span></div>'+
 table(['Negara','Pemohon','Benua','Status','Tanggal','Tindakan'],rows)+'</div>';
 }
@@ -335,7 +374,7 @@ table(['Negara','Pemohon','Benua','Status','Tanggal','Tindakan'],rows)+'</div>';
 window.reviewReg=async(id,status)=>{
 if(!confirm(status==='approved'?'Setujui dan masukkan negara ke daftar negara?':'Tolak pendaftaran ini?'))return;
 try{
-await api('registration_review',{id,status});
+await api('registrations_review',{id,status});
 msg(status==='approved'?'Registrasi disetujui.':'Registrasi ditolak.');
 registrations();
 }catch(e){msg(e.message,true)}
@@ -349,6 +388,7 @@ if(x)alert([
 'Benua: '+x.continent,
 'Sistem: '+(x.government_system||'-'),
 'Pemimpin: '+(x.leader||'-'),
+'Populasi: '+(x.population??'-'),
 'Pemohon: '+x.applicant_name,
 'Kontak: '+x.contact,
 'Catatan: '+(x.notes||'-'),
@@ -359,6 +399,7 @@ if(x)alert([
 async function news(){
 const r=await api('news_list');
 cache.news=r.data||[];
+
 const rows=cache.news.map(x=>
 '<tr><td><b>'+esc(x.title)+'</b></td><td><span class="tag '+esc(x.status)+'">'+esc(x.status)+'</span></td><td>'+new Date(x.created_at).toLocaleDateString('id-ID')+'</td><td><div class="actions"><button class="btn" onclick="editNews(\''+x.id+'\')">Edit</button><button class="btn" onclick="publishNews(\''+x.id+'\',\''+(x.status==='published'?'draft':'published')+'\')">'+(x.status==='published'?'Jadikan Draft':'Terbitkan')+'</button><button class="btn danger" onclick="deleteNews(\''+x.id+'\')">Hapus</button></div></td></tr>'
 );
@@ -387,12 +428,16 @@ news();
 window.editNews=async id=>{
 const x=cache.news.find(a=>a.id===id);
 if(!x)return;
+
 const title=prompt('Judul berita',x.title);
 if(title===null)return;
 const content=prompt('Isi berita',x.content);
 if(content===null)return;
+const image_path=prompt('Path gambar',x.image_path||'');
+if(image_path===null)return;
+
 try{
-await api('news_update',{id,data:{title,content}});
+await api('news_update',{id,data:{title,content,image_path}});
 msg('Berita diperbarui.');
 news();
 }catch(e){msg(e.message,true)}
@@ -420,6 +465,7 @@ const r=await api('members_list');
 const rows=(r.data||[]).map(x=>
 '<tr><td>'+esc(x.applicant_name)+'</td><td>'+esc(x.country_name)+'</td><td>'+esc(x.contact)+'</td><td><span class="tag '+esc(x.status)+'">'+esc(x.status)+'</span></td><td>'+new Date(x.created_at).toLocaleDateString('id-ID')+'</td></tr>'
 );
+
 $('content').innerHTML='<div class="panel"><div class="panelhead"><h2>Data Pemohon</h2><span class="tag">SUMBER: REGISTRATIONS</span></div><p class="muted">Database saat ini belum memiliki tabel anggota terpisah. Halaman ini menampilkan identitas pemohon dari tabel registrations.</p>'+
 table(['Nama Pemohon','Negara','Kontak','Status','Tanggal'],rows)+'</div>';
 }
@@ -427,19 +473,10 @@ table(['Nama Pemohon','Negara','Kontak','Status','Tanggal'],rows)+'</div>';
 async function settings(){
 const r=await api('settings_list');
 cache.settings=r.data||[];
+
 const rows=cache.settings.map(x=>
 '<tr><td><b>'+esc(x.setting_key)+'</b></td><td><code>'+esc(JSON.stringify(x.setting_value))+'</code></td><td><button class="btn" onclick="editSetting(\''+x.id+'\')">Edit</button></td></tr>'
 );
 
 $('content').innerHTML=
-'<div class="panel"><div class="panelhead"><h2>Tambah / Ubah Pengaturan</h2></div>'+
-'<form id="settingForm" class="formgrid">'+
-'<div class="field"><label>Setting Key *</label><input name="setting_key" required placeholder="registration_enabled"></div>'+
-'<div class="field"><label>Setting Value (JSON) *</label><input name="setting_value" required placeholder="true atau {&quot;text&quot;:&quot;...&quot;}"></div>'+
-'<div class="field full"><button class="btn primary">Simpan Pengaturan</button></div></form></div>'+
-'<div class="panel"><div class="panelhead"><h2>Pengaturan Tersimpan</h2></div>'+
-table(['Key','Value','Aksi'],rows)+'</div>';
-
-$('settingForm').onsubmit=async e=>{
-e.preventDefault();
-const f=new Fo
+'<div class="panel"><div class="panelhead">
