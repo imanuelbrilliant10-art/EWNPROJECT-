@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -162,7 +161,9 @@ button.submit:disabled{opacity:.6;cursor:wait}
 <script>
 const SUPABASE_URL = "https://zyjilijnhhaaezlieduo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_54hAtt9VSX14VWZ-uQO6Fw__NRqe8Tk";
-const FUNCTION_URL = SUPABASE_URL + "/functions/v1/admin-login";
+const FUNCTION_URL = SUPABASE_URL + "/functions/v1/quick-function";
+
+const TOKEN_KEY = "ewn_admin_token";
 
 const loader = document.getElementById("loader");
 const form = document.getElementById("loginForm");
@@ -170,8 +171,6 @@ const password = document.getElementById("password");
 const toggle = document.getElementById("togglePassword");
 const button = document.getElementById("loginButton");
 const message = document.getElementById("message");
-
-const TOKEN_KEY = "ewn_admin_token";
 
 function hideLoader(){
   loader.classList.add("hide");
@@ -196,34 +195,50 @@ function setLoading(active){
     : "ACCESS ADMIN ROOM";
 }
 
-async function requestFunction(payload, token=""){
-  const headers = {
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_KEY
-  };
+async function requestFunction(payload){
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(),12000);
 
-  if(token){
-    headers.Authorization = "Bearer " + token;
-  }
-
-  const response = await fetch(FUNCTION_URL,{
-    method:"POST",
-    headers,
-    body:JSON.stringify(payload)
-  });
-
-  let result;
   try{
-    result = await response.json();
-  }catch{
-    throw new Error("Server mengirim respons yang tidak valid.");
-  }
+    const response = await fetch(FUNCTION_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_KEY
+      },
+      body:JSON.stringify(payload),
+      signal:controller.signal
+    });
 
-  if(!response.ok){
-    throw new Error(result.message || "Autentikasi gagal.");
-  }
+    const text = await response.text();
 
-  return result;
+    let result;
+    try{
+      result = JSON.parse(text);
+    }catch{
+      throw new Error("Respons server tidak valid. HTTP "+response.status);
+    }
+
+    if(!response.ok){
+      throw new Error(result.message || "Server menolak permintaan. HTTP "+response.status);
+    }
+
+    return result;
+
+  }catch(error){
+    if(error.name === "AbortError"){
+      throw new Error("Koneksi ke Supabase timeout. Server terlalu lama merespons.");
+    }
+
+    if(error instanceof TypeError){
+      throw new Error("Gagal menghubungi server. Periksa CORS, URL Function, atau koneksi Supabase.");
+    }
+
+    throw error;
+
+  }finally{
+    clearTimeout(timeout);
+  }
 }
 
 toggle.addEventListener("click",()=>{
@@ -252,13 +267,13 @@ form.addEventListener("submit",async(event)=>{
     });
 
     if(!result.success || !result.token){
-      throw new Error("Login gagal. Silakan coba kembali.");
+      throw new Error(result.message || "Login gagal. Token tidak diterima.");
     }
 
     sessionStorage.setItem(TOKEN_KEY,result.token);
-    showMessage("Autentikasi berhasil. Mengalihkan ke Admin Room...","success");
-
     password.value = "";
+
+    showMessage("Autentikasi berhasil. Mengalihkan ke Admin Room...","success");
 
     setTimeout(()=>{
       window.location.replace("admin.html");
@@ -266,7 +281,7 @@ form.addEventListener("submit",async(event)=>{
 
   }catch(error){
     console.error("EWN admin login:",error);
-    showMessage(error.message || "Tidak dapat menghubungi server. Periksa koneksi internet.");
+    showMessage(error.message || "Tidak dapat menghubungi server.");
     setLoading(false);
   }
 });
