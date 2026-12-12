@@ -6,477 +6,619 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>Admin Room — Era of World Nations</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090909;--panel:#111;--line:#292929;--gold:#d6b46a;--text:#f3f0e8;--muted:#92908a;--green:#77c69b;--red:#e17d7d}
+:root{--bg:#090909;--panel:#111;--panel2:#171717;--gold:#c9a45c;--gold2:#e3c17c;--text:#eeeae1;--muted:#888;--line:#292929;--red:#d96b6b;--green:#75b98b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.shell{display:flex;min-height:100vh}
-.side{width:245px;background:#0d0d0d;border-right:1px solid var(--line);padding:25px 16px;position:fixed;inset:0 auto 0 0;overflow:auto}
-.brand{padding:4px 10px 25px;border-bottom:1px solid var(--line);margin-bottom:20px}
-.brand b{font:700 22px 'Playfair Display';color:var(--gold)}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:5px}
-.navlabel{font-size:10px;color:#777;letter-spacing:1.8px;padding:12px 10px 8px}
-.nav button{display:flex;width:100%;text-align:left;border:0;background:transparent;color:#aaa;padding:12px 11px;border-radius:9px;margin:3px 0;font-size:13px}
-.nav button.active,.nav button:hover{background:#211d14;color:var(--gold)}
-.main{margin-left:245px;width:calc(100% - 245px);padding:28px 32px 60px}
-.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:26px}
-.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px}
-.top h1{font:700 29px 'Playfair Display';margin:5px 0}
-.top p{color:var(--muted);font-size:12px;margin:0}
-.btn{border:1px solid #4b4028;background:#211d14;color:var(--gold);border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700}
-.btn.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}
-.btn.danger{border-color:#663737;background:#261616;color:#f09b9b}
-.btn.ghost{background:transparent;border-color:var(--line);color:#ccc}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:24px}
-.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px}
-.stat{padding:18px}
-.stat span{color:var(--muted);font-size:11px}
-.stat strong{display:block;font:700 30px 'Playfair Display';margin-top:8px;color:var(--gold)}
-.panel{padding:20px;margin-bottom:18px}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
-.panel h2{font:700 19px 'Playfair Display';margin:0}
-.muted{color:var(--muted);font-size:12px}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}
-th{color:var(--muted);font-weight:600}
-td{color:#ddd}
-.tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#252117;color:var(--gold);font-size:10px}
-.tag.pending,.tag.draft{background:#2a2418;color:#e3c37a}
-.tag.approved,.tag.published{background:#14251c;color:var(--green)}
-.tag.rejected{background:#2a1717;color:var(--red)}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.actions .btn{padding:7px 9px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-.field label{font-size:11px;color:var(--muted)}
-.field input,.field textarea,.field select{width:100%;background:#090909;color:#eee;border:1px solid #333;border-radius:8px;padding:11px;outline:none}
-.field textarea{min-height:110px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
-.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
-.notice{padding:12px 14px;border-radius:8px;background:#171f19;color:#9cdbb4;font-size:12px;margin-bottom:14px}
-.error{background:#271717;color:#efaaaa}
 .hidden{display:none!important}
-.overlay{position:fixed;inset:0;background:#050505;display:grid;place-items:center;z-index:10;padding:20px}
-.login{width:min(420px,100%);background:#111;border:1px solid #3a3325;border-radius:15px;padding:28px}
-.login h1{font:700 27px 'Playfair Display';margin:8px 0}
-.login p{color:var(--muted);font-size:12px;line-height:1.6}
-.login input{width:100%;padding:13px;background:#080808;border:1px solid #393939;color:#fff;border-radius:8px;margin:12px 0}
-.login .btn{width:100%;padding:13px}
-.loading{color:var(--muted);padding:25px;text-align:center}
-@media(max-width:800px){
-.side{width:66px;padding:18px 8px}
-.brand{padding:4px 4px 20px}
-.brand b{font-size:15px}
-.brand small,.navlabel,.nav button span{display:none}
-.nav button{justify-content:center;font-size:18px;padding:13px 4px}
-.main{margin-left:66px;width:calc(100% - 66px);padding:20px 14px 45px}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.top h1{font-size:23px}
-.top{align-items:flex-start}
-.formgrid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.panel{padding:15px}
-}
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#292012 0%,#111 38%,#080808 78%)}
+.login-card{width:100%;max-width:410px;padding:38px 30px;background:#101010;border:1px solid #493b24;border-radius:16px;box-shadow:0 25px 80px #000}
+.logo{width:58px;height:58px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;margin:0 auto 20px;font-family:'Playfair Display';font-size:25px}
+.login-card h1{text-align:center;font-family:'Playfair Display';font-size:27px;margin:0}
+.login-card .sub{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;margin:9px 0 30px}
+.field{margin-bottom:16px}
+.field label{display:block;color:#b7aa92;font-size:12px;margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;background:#090909;border:1px solid #333;color:white;border-radius:8px;padding:12px;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
+.field textarea{min-height:100px;resize:vertical}
+.btn{border:0;border-radius:8px;padding:11px 16px;font-weight:700}
+.btn-gold{background:var(--gold);color:#15110a}
+.btn-gold:hover{background:var(--gold2)}
+.btn-dark{background:#242424;color:#eee;border:1px solid #383838}
+.btn-danger{background:#3a1919;color:#f1aaaa;border:1px solid #653030}
+.login-card .btn{width:100%;margin-top:8px}
+.error{color:#e58b8b;font-size:12px;margin-top:12px;min-height:18px;text-align:center}
+.login-foot{text-align:center;color:#555;font-size:11px;margin-top:25px}
+.app{min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;background:#0d0d0d;border-right:1px solid var(--line);padding:24px 15px;overflow-y:auto;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:0 9px 25px;border-bottom:1px solid var(--line)}
+.brand-mark{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:'Playfair Display';font-size:19px}
+.brand-name{font-family:'Playfair Display';font-size:16px}
+.brand-small{font-size:9px;color:var(--gold);letter-spacing:1.5px;margin-top:4px}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#666;padding:23px 10px 9px}
+.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 13px;border:0;background:transparent;color:#aaa;text-align:left;border-radius:7px;margin:2px 0;font-size:13px}
+.nav-btn:hover,.nav-btn.active{background:#211b11;color:var(--gold2)}
+.nav-icon{width:19px;text-align:center}
+.sidebar-bottom{border-top:1px solid var(--line);margin-top:28px;padding:17px 8px}
+.admin-label{font-size:11px;color:#777}
+.admin-name{font-size:13px;font-weight:700;margin:5px 0 13px}
+.main{margin-left:245px;min-height:100vh}
+.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#0b0b0b;position:sticky;top:0;z-index:3}
+.top-title{font-family:'Playfair Display';font-size:19px}
+.top-right{display:flex;align-items:center;gap:12px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px}
+.content{padding:30px;max-width:1450px;margin:auto}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}
+.page-head h1{font-family:'Playfair Display';font-size:27px;margin:0}
+.page-head p{color:var(--muted);font-size:12px;margin:7px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:25px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:10px}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat-value{font-size:29px;font-weight:700;color:var(--gold2);margin-top:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:20px}
+.panel-title{font-family:'Playfair Display';font-size:17px;margin:0 0 18px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{text-align:left;font-size:10px;color:var(--gold);letter-spacing:1px;font-weight:700;padding:13px;border-bottom:1px solid #393329}
+td{padding:14px 13px;border-bottom:1px solid #242424;font-size:12px;color:#d1cec7}
+tr:last-child td{border-bottom:0}
+.muted{color:var(--muted);font-size:11px;margin-top:4px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.small-btn{padding:7px 10px;font-size:10px;border-radius:6px}
+.badge{display:inline-block;padding:5px 8px;border-radius:5px;background:#252016;color:var(--gold2);font-size:10px}
+.badge.green{background:#17271c;color:#8bd19e}
+.badge.red{background:#301919;color:#e99a9a}
+.empty{text-align:center;color:#777;padding:35px}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
+.toast{position:fixed;right:20px;bottom:20px;background:#201b12;border:1px solid #8b713f;color:#f2d69b;padding:13px 18px;border-radius:8px;font-size:12px;z-index:20;max-width:90vw}
+.mobile-menu{display:none}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:inline-block}.topbar{padding:0 16px}.content{padding:20px 15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-two{grid-template-columns:1fr}}
+@media(max-width:430px){.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:23px}.top-title{font-size:16px}.content{padding:17px 12px}}
 </style>
 </head>
 <body>
 
-<div id="loginGate" class="overlay">
-<div class="login">
-<div class="eyebrow">ERA OF WORLD NATIONS</div>
-<h1>Admin Room</h1>
-<p>Masukkan password administrator untuk membuka panel pengelolaan EWN.</p>
-<form id="loginForm">
-<input id="password" type="password" placeholder="Password administrator" autocomplete="current-password" required>
-<button class="btn primary" type="submit">Masuk ke Admin Room</button>
-</form>
-<div id="loginMessage" class="muted" style="margin-top:12px"></div>
-</div>
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="logo">EWN</div>
+    <h1>Admin Room</h1>
+    <div class="sub">ERA OF WORLD NATIONS</div>
+    <form id="loginForm">
+      <div class="field">
+        <label>ADMIN PASSWORD</label>
+        <input id="loginPassword" type="password" placeholder="Masukkan password admin" autocomplete="current-password" required>
+      </div>
+      <button id="loginButton" class="btn btn-gold" type="submit">Masuk ke Dashboard</button>
+      <div id="loginError" class="error"></div>
+    </form>
+    <div class="login-foot">AUTHORIZED PERSONNEL ONLY · EWN</div>
+  </div>
+</section>
+
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div><div class="brand-name">EWN Control</div><div class="brand-small">ADMINISTRATION</div></div>
+    </div>
+    <div class="nav-label">MAIN MENU</div>
+    <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">◈</span> Dashboard</button>
+    <button class="nav-btn" data-page="countries"><span class="nav-icon">◎</span> Data Negara</button>
+    <button class="nav-btn" data-page="registrations"><span class="nav-icon">▤</span> Registrasi</button>
+    <button class="nav-btn" data-page="news"><span class="nav-icon">▧</span> Berita</button>
+    <div class="nav-label">SYSTEM</div>
+    <button class="nav-btn" data-page="admins"><span class="nav-icon">♙</span> Admin Users</button>
+    <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span> Pengaturan</button>
+    <button class="nav-btn" data-page="logs"><span class="nav-icon">◷</span> Activity Logs</button>
+    <div class="sidebar-bottom">
+      <div class="admin-label">SIGNED IN AS</div>
+      <div id="sidebarAdmin" class="admin-name">Administrator</div>
+      <button id="logoutButton" class="btn btn-dark" style="width:100%">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:13px">
+        <button id="menuButton" class="btn btn-dark mobile-menu">☰</button>
+        <div id="topTitle" class="top-title">Dashboard</div>
+      </div>
+      <div class="top-right"><span class="status-dot"></span><span style="font-size:11px;color:#aaa">System Online</span></div>
+    </header>
+    <div id="content" class="content">
+      <div class="empty">Memuat dashboard...</div>
+    </div>
+  </main>
 </div>
 
-<div class="shell">
-<aside class="side">
-<div class="brand"><b>EWN.</b><small>ADMINISTRATION</small></div>
-<div class="navlabel">MENU UTAMA</div>
-<nav class="nav" id="nav">
-<button class="active" data-page="dashboard">⌂ <span>Dashboard</span></button>
-<button data-page="countries">◎ <span>Negara</span></button>
-<button data-page="registrations">▤ <span>Registrasi</span></button>
-<button data-page="news">▣ <span>Berita</span></button>
-<button data-page="members">♙ <span>Pendaftar</span></button>
-<button data-page="settings">⚙ <span>Pengaturan</span></button>
-<button data-page="admins">♜ <span>Administrator</span></button>
-<button data-page="logs">≡ <span>Activity Logs</span></button>
-</nav>
-<div style="margin-top:25px"><button class="btn ghost" style="width:100%" id="logout">Keluar ↗</button></div>
-</aside>
-
-<main class="main">
-<header class="top">
-<div>
-<div class="eyebrow">CONTROL CENTER / EWN</div>
-<h1 id="pageTitle">Dashboard</h1>
-<p>Pengelolaan Era of World Nations</p>
-</div>
-<button class="btn ghost" id="refresh">↻ Refresh</button>
-</header>
-<div id="message"></div>
-<section id="content"><div class="loading">Memuat panel...</div></section>
-<footer class="muted" style="text-align:center;padding:25px 0">Created by Chris · Owner of World Nations</footer>
-</main>
-</div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
-const SUPABASE_URL='https://zyjilijnhhaaezlieduo.supabase.co';
-const SUPABASE_KEY='sb_publishable_54hAtt9VSX14VWZ-uQO6Fw__NRqe8Tk';
-const FUNCTION_URL=SUPABASE_URL+'/functions/v1/quick-function';
-const TOKEN_KEY='ewn_admin_token';
+const SUPABASE_URL = "https://zyjilijnhhaaezlieduo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_54hAtt9VSX14VWZ-uQO6Fw__NRqe8Tk";
+const API_URL = SUPABASE_URL + "/functions/v1/quick-function";
 
-let token=sessionStorage.getItem(TOKEN_KEY)||'';
-let page='dashboard';
-let cache={};
+let token = sessionStorage.getItem("ewn_admin_token") || "";
+let currentAdmin = null;
+let currentPage = "dashboard";
+let cache = {};
 
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function notify(message){
+  $("toast").textContent = message;
+  $("toast").classList.remove("hidden");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(()=>$("toast").classList.add("hidden"),3200);
+}
 
 async function api(action,data={}){
-const headers={'Content-Type':'application/json','apikey':SUPABASE_KEY};
-if(token)headers.Authorization='Bearer '+token;
+  const headers = {
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_KEY
+  };
+  if(token) headers.Authorization = "Bearer " + token;
 
-const res=await fetch(FUNCTION_URL,{
-method:'POST',
-headers,
-body:JSON.stringify({action,...data})
+  let response;
+  try{
+    response = await fetch(API_URL,{
+      method:"POST",
+      headers,
+      body:JSON.stringify({action,...data})
+    });
+  }catch(error){
+    throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet.");
+  }
+
+  let result;
+  try{
+    result = await response.json();
+  }catch(error){
+    throw new Error("Server memberikan respons yang tidak valid.");
+  }
+
+  if(!response.ok || result.success === false){
+    throw new Error(result.message || result.error || "Permintaan gagal ("+response.status+")");
+  }
+  return result;
+}
+
+function showLogin(){
+  $("loginScreen").classList.remove("hidden");
+  $("app").classList.add("hidden");
+}
+
+function showApp(admin){
+  currentAdmin = admin || currentAdmin || {username:"Administrator",role:"admin"};
+  $("loginScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("sidebarAdmin").textContent = currentAdmin.username || "Administrator";
+  navigate("dashboard");
+}
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const password = $("loginPassword").value.trim();
+  if(!password) return;
+
+  const button = $("loginButton");
+  button.disabled = true;
+  button.textContent = "Memverifikasi...";
+  $("loginError").textContent = "";
+
+  try{
+    const result = await api("login",{password});
+    if(!result.token) throw new Error("Login berhasil tetapi token tidak diterima server.");
+
+    token = result.token;
+    sessionStorage.setItem("ewn_admin_token",token);
+    currentAdmin = result.admin || {username:"Administrator",role:"admin"};
+    $("loginPassword").value = "";
+    showApp(currentAdmin);
+    notify("Berhasil masuk ke Admin Room.");
+  }catch(error){
+    $("loginError").textContent = error.message;
+  }finally{
+    button.disabled = false;
+    button.textContent = "Masuk ke Dashboard";
+  }
 });
 
-let out;
-try{out=await res.json()}
-catch{throw new Error('Respons server bukan JSON. Periksa quick-function.')}
-
-if(!res.ok||out.success===false)
-throw new Error(out.error||'Permintaan gagal ('+res.status+')');
-
-return out;
+async function logout(){
+  try{await api("logout");}catch(error){}
+  token = "";
+  currentAdmin = null;
+  sessionStorage.removeItem("ewn_admin_token");
+  showLogin();
+  notify("Kamu telah keluar.");
 }
 
-function msg(text,error=false){
-$('message').innerHTML='<div class="notice '+(error?'error':'')+'">'+esc(text)+'</div>';
-setTimeout(()=>$('message').innerHTML='',4500);
-}
+$("logoutButton").addEventListener("click",logout);
+$("menuButton").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
 
-function showLogin(){$('loginGate').classList.remove('hidden')}
-function hideLogin(){$('loginGate').classList.add('hidden')}
-
-async function boot(){
-if(!token){showLogin();return}
-try{
-await api('verify');
-hideLogin();
-await loadPage('dashboard');
-}catch(e){
-sessionStorage.removeItem(TOKEN_KEY);
-token='';
-showLogin();
-$('loginMessage').textContent=e.message;
-}
-}
-
-$('loginForm').addEventListener('submit',async e=>{
-e.preventDefault();
-$('loginMessage').textContent='Memeriksa password...';
-try{
-const r=await api('login',{password:$('password').value});
-token=r.token;
-sessionStorage.setItem(TOKEN_KEY,token);
-$('password').value='';
-hideLogin();
-await loadPage('dashboard');
-}catch(err){
-$('loginMessage').textContent=err.message;
-}
+document.querySelectorAll(".nav-btn").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-btn").forEach(item=>item.classList.remove("active"));
+    button.classList.add("active");
+    $("sidebar").classList.remove("open");
+    navigate(button.dataset.page);
+  });
 });
 
-$('logout').onclick=async()=>{
-try{await api('logout')}catch{}
-sessionStorage.removeItem(TOKEN_KEY);
-token='';
-showLogin();
-$('loginMessage').textContent='Kamu sudah keluar.';
+const titles = {
+  dashboard:"Dashboard",
+  countries:"Data Negara",
+  registrations:"Registrasi",
+  news:"Berita",
+  admins:"Admin Users",
+  settings:"Pengaturan",
+  logs:"Activity Logs"
 };
 
-$('refresh').onclick=()=>loadPage(page);
+async function navigate(page){
+  currentPage = page;
+  $("topTitle").textContent = titles[page] || "Admin Room";
+  $("content").innerHTML = '<div class="empty">Memuat data...</div>';
 
-$('nav').addEventListener('click',e=>{
-const b=e.target.closest('button[data-page]');
-if(!b)return;
-document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
-b.classList.add('active');
-loadPage(b.dataset.page);
-});
-
-async function loadPage(p){
-page=p;
-$('pageTitle').textContent=({
-dashboard:'Dashboard',
-countries:'Manajemen Negara',
-registrations:'Registrasi Negara',
-news:'Manajemen Berita',
-members:'Pendaftar',
-settings:'Pengaturan Website',
-admins:'Administrator',
-logs:'Activity Logs'
-})[p]||p;
-
-$('content').innerHTML='<div class="loading">Memuat data...</div>';
-
-try{
-if(p==='dashboard')await dashboard();
-else if(p==='countries')await countries();
-else if(p==='registrations')await registrations();
-else if(p==='news')await news();
-else if(p==='members')await members();
-else if(p==='settings')await settings();
-else if(p==='admins')await admins();
-else if(p==='logs')await logs();
-}catch(e){
-$('content').innerHTML='<div class="panel"><div class="notice error">'+esc(e.message)+'</div><button class="btn" onclick="loadPage(page)">Coba lagi</button></div>';
-}
+  try{
+    if(page==="dashboard") await renderDashboard();
+    if(page==="countries") await renderCountries();
+    if(page==="registrations") await renderRegistrations();
+    if(page==="news") await renderNews();
+    if(page==="admins") await renderAdmins();
+    if(page==="settings") await renderSettings();
+    if(page==="logs") await renderLogs();
+  }catch(error){
+    $("content").innerHTML = `<div class="panel"><h3>Terjadi kesalahan</h3><p class="muted">${escapeHTML(error.message)}</p><button class="btn btn-dark" onclick="navigate('${page}')">Coba Lagi</button></div>`;
+    if(/session|token|unauthorized|expired/i.test(error.message)){
+      token="";
+      sessionStorage.removeItem("ewn_admin_token");
+      showLogin();
+    }
+  }
 }
 
-function table(headers,rows){
-return '<div class="tablewrap"><table><thead><tr>'+
-headers.map(x=>'<th>'+x+'</th>').join('')+
-'</tr></thead><tbody>'+
-(rows.length?rows.join(''):'<tr><td colspan="'+headers.length+'"><div class="empty">Belum ada data.</div></td></tr>')+
-'</tbody></table></div>';
+function pageHead(title,description,button=""){
+  return `<div class="page-head"><div><h1>${title}</h1><p>${description}</p></div>${button}</div>`;
 }
 
-async function dashboard(){
-const r=await api('dashboard');
-const d=r.data||{};
-
-$('content').innerHTML=
-'<div class="stats">'+[
-['Total Negara',d.countries??0],
-['Registrasi Pending',d.pending??0],
-['Berita Terbit',d.published??0],
-['Administrator',d.admins??0]
-].map(x=>'<div class="stat"><span>'+x[0]+'</span><strong>'+esc(x[1])+'</strong></div>').join('')+
-'</div><div class="panel"><div class="panelhead"><h2>Ringkasan Sistem</h2><span class="tag">LIVE DATABASE</span></div><p class="muted">Data diambil langsung dari database Supabase EWN.</p><div class="actions"><button class="btn" onclick="loadPage(\'registrations\')">Periksa Registrasi</button><button class="btn" onclick="loadPage(\'countries\')">Kelola Negara</button><button class="btn" onclick="loadPage(\'news\')">Kelola Berita</button></div></div>';
+function rowsFrom(result){
+  if(Array.isArray(result.data)) return result.data;
+  if(Array.isArray(result.data?.items)) return result.data.items;
+  if(Array.isArray(result.data?.rows)) return result.data.rows;
+  if(Array.isArray(result.items)) return result.items;
+  return [];
 }
 
-async function countries(){
-const r=await api('countries_list');
-cache.countries=r.data||[];
-
-const rows=cache.countries.map(x=>
-'<tr><td><b>'+esc(x.country_name)+'</b></td><td>'+esc(x.capital)+'</td><td>'+esc(x.continent)+'</td><td><span class="tag '+esc(x.status)+'">'+esc(x.status)+'</span></td><td><div class="actions"><button class="btn" onclick="editCountry(\''+x.id+'\')">Edit</button><button class="btn danger" onclick="deleteCountry(\''+x.id+'\')">Hapus</button></div></td></tr>'
-);
-
-$('content').innerHTML=
-'<div class="panel"><div class="panelhead"><h2>Tambah Negara</h2></div>'+
-'<form id="countryForm" class="formgrid">'+
-'<div class="field"><label>Nama Negara *</label><input name="country_name" required></div>'+
-'<div class="field"><label>Ibu Kota *</label><input name="capital" required></div>'+
-'<div class="field"><label>Benua *</label><input name="continent" required></div>'+
-'<div class="field"><label>Sistem Pemerintahan</label><input name="government_system"></div>'+
-'<div class="field"><label>Pemimpin</label><input name="leader"></div>'+
-'<div class="field"><label>Populasi</label><input name="population" type="number" min="0"></div>'+
-'<div class="field"><label>Path Bendera</label><input name="flag_path" placeholder="URL/path gambar"></div>'+
-'<div class="field"><label>Status</label><select name="status"><option value="published">Published</option><option value="draft">Draft</option></select></div>'+
-'<div class="field full"><label>Deskripsi</label><textarea name="description"></textarea></div>'+
-'<div class="field full"><button class="btn primary">Simpan Negara</button></div></form></div>'+
-'<div class="panel"><div class="panelhead"><h2>Daftar Negara</h2><span class="tag">'+cache.countries.length+' DATA</span></div>'+
-table(['Negara','Ibu Kota','Benua','Status','Aksi'],rows)+'</div>';
-
-$('countryForm').onsubmit=async e=>{
-e.preventDefault();
-const data=Object.fromEntries(new FormData(e.target));
-data.population=data.population?Number(data.population):null;
-try{
-await api('countries_create',{data});
-msg('Negara berhasil ditambahkan.');
-countries();
-}catch(err){msg(err.message,true)}
-};
+async function renderDashboard(){
+  const result = await api("dashboard");
+  const data = result.data || {};
+  const stats = data.stats || data;
+  $("content").innerHTML = `
+    ${pageHead("Dashboard","Ringkasan aktivitas dan data Era of World Nations.")}
+    <div class="stats">
+      <div class="stat"><div class="stat-label">TOTAL NEGARA</div><div class="stat-value">${escapeHTML(stats.countries ?? 0)}</div></div>
+      <div class="stat"><div class="stat-label">REGISTRASI PENDING</div><div class="stat-value">${escapeHTML(stats.pending_registrations ?? 0)}</div></div>
+      <div class="stat"><div class="stat-label">TOTAL BERITA</div><div class="stat-value">${escapeHTML(stats.news ?? 0)}</div></div>
+      <div class="stat"><div class="stat-label">ADMIN AKTIF</div><div class="stat-value">${escapeHTML(stats.admins ?? 0)}</div></div>
+    </div>
+    <div class="panel"><h3 class="panel-title">EWN Administration</h3><p class="muted">Selamat datang di pusat administrasi Era of World Nations. Gunakan menu di sebelah kiri untuk mengelola data universe.</p></div>
+  `;
 }
 
-window.editCountry=async id=>{
-const x=cache.countries.find(a=>a.id===id);
-if(!x)return;
-
-const name=prompt('Nama negara',x.country_name);
-if(name===null)return;
-const capital=prompt('Ibu kota',x.capital);
-if(capital===null)return;
-const continent=prompt('Benua',x.continent);
-if(continent===null)return;
-const government_system=prompt('Sistem pemerintahan',x.government_system||'');
-if(government_system===null)return;
-const leader=prompt('Pemimpin',x.leader||'');
-if(leader===null)return;
-const population=prompt('Populasi',x.population??'');
-if(population===null)return;
-const flag_path=prompt('Path bendera',x.flag_path||'');
-if(flag_path===null)return;
-const description=prompt('Deskripsi',x.description||'');
-if(description===null)return;
-const status=prompt('Status: published atau draft',x.status)||x.status;
-
-try{
-await api('countries_update',{
-id,
-data:{
-country_name:name,
-capital,
-continent,
-government_system,
-leader,
-population:population?Number(population):null,
-flag_path,
-description,
-status
-}
-});
-msg('Negara diperbarui.');
-countries();
-}catch(e){msg(e.message,true)}
-};
-
-window.deleteCountry=async id=>{
-if(!confirm('Hapus negara ini?'))return;
-try{
-await api('countries_delete',{id});
-msg('Negara dihapus.');
-countries();
-}catch(e){msg(e.message,true)}
-};
-
-async function registrations(){
-const r=await api('registrations_list');
-cache.registrations=r.data||[];
-
-const rows=cache.registrations.map(x=>
-'<tr><td><b>'+esc(x.country_name)+'</b><div class="muted">'+esc(x.capital)+'</div></td><td>'+esc(x.applicant_name)+'</td><td>'+esc(x.continent)+'</td><td><span class="tag '+esc(x.status)+'">'+esc(x.status)+'</span></td><td>'+new Date(x.created_at).toLocaleDateString('id-ID')+'</td><td><div class="actions">'+
-(x.status==='pending'?'<button class="btn" onclick="reviewReg(\''+x.id+'\',\'approved\')">Setujui</button><button class="btn danger" onclick="reviewReg(\''+x.id+'\',\'rejected\')">Tolak</button>':'<button class="btn ghost" onclick="viewReg(\''+x.id+'\')">Detail</button>')+
-'</div></td></tr>'
-);
-
-$('content').innerHTML='<div class="panel"><div class="panelhead"><h2>Permohonan Negara</h2><span class="tag">'+cache.registrations.length+' DATA</span></div>'+
-table(['Negara','Pemohon','Benua','Status','Tanggal','Tindakan'],rows)+'</div>';
+async function renderCountries(){
+  const result = await api("countries_list");
+  const rows = rowsFrom(result);
+  cache.countries = rows;
+  $("content").innerHTML = `
+    ${pageHead("Data Negara","Kelola seluruh negara yang terdaftar di universe EWN.",'<button class="btn btn-gold" onclick="countryForm()">+ Tambah Negara</button>')}
+    <div class="panel"><div class="table-wrap"><table><thead><tr><th>NEGARA</th><th>IBUKOTA</th><th>BENUA</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
+    ${rows.length ? rows.map(row=>`<tr><td><b>${escapeHTML(row.country_name)}</b></td><td>${escapeHTML(row.capital)}</td><td>${escapeHTML(row.continent)}</td><td><span class="badge">${escapeHTML(row.status)}</span></td><td><div class="actions"><button class="btn btn-dark small-btn" onclick="countryForm('${row.id}')">Edit</button><button class="btn btn-danger small-btn" onclick="deleteCountry('${row.id}')">Hapus</button></div></td></tr>`).join("") : '<tr><td colspan="5" class="empty">Belum ada data negara.</td></tr>'}
+    </tbody></table></div></div>
+  `;
 }
 
-window.reviewReg=async(id,status)=>{
-if(!confirm(status==='approved'?'Setujui dan masukkan negara ke daftar negara?':'Tolak pendaftaran ini?'))return;
-try{
-await api('registrations_review',{id,status});
-msg(status==='approved'?'Registrasi disetujui.':'Registrasi ditolak.');
-registrations();
-}catch(e){msg(e.message,true)}
-};
-
-window.viewReg=id=>{
-const x=cache.registrations.find(a=>a.id===id);
-if(x)alert([
-'Negara: '+x.country_name,
-'Ibu kota: '+x.capital,
-'Benua: '+x.continent,
-'Sistem: '+(x.government_system||'-'),
-'Pemimpin: '+(x.leader||'-'),
-'Populasi: '+(x.population??'-'),
-'Pemohon: '+x.applicant_name,
-'Kontak: '+x.contact,
-'Catatan: '+(x.notes||'-'),
-'Deskripsi: '+(x.description||'-')
-].join('\n'));
-};
-
-async function news(){
-const r=await api('news_list');
-cache.news=r.data||[];
-
-const rows=cache.news.map(x=>
-'<tr><td><b>'+esc(x.title)+'</b></td><td><span class="tag '+esc(x.status)+'">'+esc(x.status)+'</span></td><td>'+new Date(x.created_at).toLocaleDateString('id-ID')+'</td><td><div class="actions"><button class="btn" onclick="editNews(\''+x.id+'\')">Edit</button><button class="btn" onclick="publishNews(\''+x.id+'\',\''+(x.status==='published'?'draft':'published')+'\')">'+(x.status==='published'?'Jadikan Draft':'Terbitkan')+'</button><button class="btn danger" onclick="deleteNews(\''+x.id+'\')">Hapus</button></div></td></tr>'
-);
-
-$('content').innerHTML=
-'<div class="panel"><div class="panelhead"><h2>Tulis Berita</h2></div>'+
-'<form id="newsForm" class="formgrid">'+
-'<div class="field full"><label>Judul Berita *</label><input name="title" required></div>'+
-'<div class="field full"><label>Isi Berita *</label><textarea name="content" required></textarea></div>'+
-'<div class="field"><label>Path Gambar</label><input name="image_path" placeholder="URL/path gambar"></div>'+
-'<div class="field"><label>Status</label><select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></div>'+
-'<div class="field full"><button class="btn primary">Simpan Berita</button></div></form></div>'+
-'<div class="panel"><div class="panelhead"><h2>Arsip Berita</h2></div>'+
-table(['Judul','Status','Dibuat','Aksi'],rows)+'</div>';
-
-$('newsForm').onsubmit=async e=>{
-e.preventDefault();
-try{
-await api('news_create',{data:Object.fromEntries(new FormData(e.target))});
-msg('Berita tersimpan.');
-news();
-}catch(err){msg(err.message,true)}
-};
+function countryForm(id=""){
+  const row = (cache.countries || []).find(item=>item.id===id) || {};
+  $("content").innerHTML = `
+    ${pageHead(id?"Edit Negara":"Tambah Negara","Lengkapi informasi negara.")}
+    <div class="panel">
+      <form id="countryForm" class="grid-two">
+        <div class="field"><label>Nama Negara</label><input name="country_name" value="${escapeHTML(row.country_name)}" required></div>
+        <div class="field"><label>Ibukota</label><input name="capital" value="${escapeHTML(row.capital)}" required></div>
+        <div class="field"><label>Benua</label><input name="continent" value="${escapeHTML(row.continent)}" required></div>
+        <div class="field"><label>Sistem Pemerintahan</label><input name="government_system" value="${escapeHTML(row.government_system)}"></div>
+        <div class="field"><label>Pemimpin</label><input name="leader" value="${escapeHTML(row.leader)}"></div>
+        <div class="field"><label>Populasi</label><input name="population" type="number" min="0" value="${escapeHTML(row.population)}"></div>
+        <div class="field"><label>Status</label><select name="status"><option value="published" ${row.status==="published"?"selected":""}>Published</option><option value="draft" ${row.status==="draft"?"selected":""}>Draft</option></select></div>
+        <div class="field"><label>Path Bendera</label><input name="flag_path" value="${escapeHTML(row.flag_path)}"></div>
+        <div class="field" style="grid-column:1/-1"><label>Deskripsi</label><textarea name="description">${escapeHTML(row.description)}</textarea></div>
+        <div class="form-actions" style="grid-column:1/-1"><button class="btn btn-gold" type="submit">Simpan Negara</button><button class="btn btn-dark" type="button" onclick="navigate('countries')">Batal</button></div>
+      </form>
+    </div>
+  `;
+  $("countryForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+    const form = Object.fromEntries(new FormData(event.target));
+    form.population = form.population ? Number(form.population) : null;
+    try{
+      await api(id?"country_update":"country_create",id?{id,country:form}:{country:form});
+      notify("Data negara berhasil disimpan.");
+      navigate("countries");
+    }catch(error){notify(error.message);}
+  });
 }
 
-window.editNews=async id=>{
-const x=cache.news.find(a=>a.id===id);
-if(!x)return;
-
-const title=prompt('Judul berita',x.title);
-if(title===null)return;
-const content=prompt('Isi berita',x.content);
-if(content===null)return;
-const image_path=prompt('Path gambar',x.image_path||'');
-if(image_path===null)return;
-
-try{
-await api('news_update',{id,data:{title,content,image_path}});
-msg('Berita diperbarui.');
-news();
-}catch(e){msg(e.message,true)}
-};
-
-window.publishNews=async(id,status)=>{
-try{
-await api('news_update',{id,data:{status}});
-msg('Status berita diperbarui.');
-news();
-}catch(e){msg(e.message,true)}
-};
-
-window.deleteNews=async id=>{
-if(!confirm('Hapus berita ini?'))return;
-try{
-await api('news_delete',{id});
-msg('Berita dihapus.');
-news();
-}catch(e){msg(e.message,true)}
-};
-
-async function members(){
-const r=await api('members_list');
-const rows=(r.data||[]).map(x=>
-'<tr><td>'+esc(x.applicant_name)+'</td><td>'+esc(x.country_name)+'</td><td>'+esc(x.contact)+'</td><td><span class="tag '+esc(x.status)+'">'+esc(x.status)+'</span></td><td>'+new Date(x.created_at).toLocaleDateString('id-ID')+'</td></tr>'
-);
-
-$('content').innerHTML='<div class="panel"><div class="panelhead"><h2>Data Pemohon</h2><span class="tag">SUMBER: REGISTRATIONS</span></div><p class="muted">Database saat ini belum memiliki tabel anggota terpisah. Halaman ini menampilkan identitas pemohon dari tabel registrations.</p>'+
-table(['Nama Pemohon','Negara','Kontak','Status','Tanggal'],rows)+'</div>';
+async function deleteCountry(id){
+  if(!confirm("Yakin ingin menghapus negara ini?")) return;
+  try{await api("country_delete",{id});notify("Negara berhasil dihapus.");navigate("countries");}
+  catch(error){notify(error.message);}
 }
 
-async function settings(){
-const r=await api('settings_list');
-cache.settings=r.data||[];
+async function renderRegistrations(){
+  const result = await api("registrations_list");
+  const rows = rowsFrom(result);
+  cache.registrations = rows;
+  $("content").innerHTML = `
+    ${pageHead("Registrasi","Tinjau permohonan negara dari anggota EWN.")}
+    <div class="panel"><div class="table-wrap"><table><thead><tr><th>NEGARA</th><th>PENDAFTAR</th><th>KONTAK</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
+    ${rows.length?rows.map(row=>`<tr><td><b>${escapeHTML(row.country_name)}</b><div class="muted">${escapeHTML(row.capital)}</div></td><td>${escapeHTML(row.applicant_name)}</td><td>${escapeHTML(row.contact)}</td><td><span class="badge ${row.status==="approved"?"green":row.status==="rejected"?"red":""}">${escapeHTML(row.status)}</span></td><td><div class="actions"><button class="btn btn-dark small-btn" onclick="reviewRegistration('${row.id}','approved')">Terima</button><button class="btn btn-danger small-btn" onclick="reviewRegistration('${row.id}','rejected')">Tolak</button></div></td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada registrasi.</td></tr>'}
+    </tbody></table></div></div>
+  `;
+}
 
-const rows=cache.settings.map(x=>
-'<tr><td><b>'+esc(x.setting_key)+'</b></td><td><code>'+esc(JSON.stringify(x.setting_value))+'</code></td><td><button class="btn" onclick="editSetting(\''+x.id+'\')">Edit</button></td></tr>'
-);
+async function reviewRegistration(id,status){
+  const notes = prompt("Catatan admin (opsional):") || "";
+  try{
+    await api("registration_review",{id,status,notes});
+    notify("Status registrasi diperbarui.");
+    navigate("registrations");
+  }catch(error){notify(error.message);}
+}
 
-$('content').innerHTML=
-'<div class="panel"><div class="panelhead">
+async function renderNews(){
+  const result = await api("news_list");
+  const rows = rowsFrom(r
+esult);
+  cache.news = rows;
+
+  $("content").innerHTML = `
+    ${pageHead("Berita","Kelola publikasi dan informasi universe EWN.",'<button class="btn btn-gold" onclick="newsForm()">+ Tulis Berita</button>')}
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>JUDUL</th><th>STATUS</th><th>TANGGAL</th><th>AKSI</th></tr></thead>
+          <tbody>
+            ${rows.length ? rows.map(row=>`
+              <tr>
+                <td><b>${escapeHTML(row.title)}</b></td>
+                <td><span class="badge">${escapeHTML(row.status)}</span></td>
+                <td>${escapeHTML(row.created_at ? new Date(row.created_at).toLocaleDateString("id-ID") : "-")}</td>
+                <td>
+                  <div class="actions">
+                    <button class="btn btn-dark small-btn" onclick="newsForm('${row.id}')">Edit</button>
+                    <button class="btn btn-danger small-btn" onclick="deleteNews('${row.id}')">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            `).join("") : '<tr><td colspan="4" class="empty">Belum ada berita.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function newsForm(id=""){
+  const row = (cache.news || []).find(item=>item.id===id) || {};
+
+  $("content").innerHTML = `
+    ${pageHead(id ? "Edit Berita" : "Tulis Berita","Buat atau perbarui publikasi EWN.")}
+    <div class="panel">
+      <form id="newsForm">
+        <div class="field">
+          <label>Judul Berita</label>
+          <input name="title" value="${escapeHTML(row.title)}" required>
+        </div>
+        <div class="field">
+          <label>Isi Berita</label>
+          <textarea name="content" required style="min-height:230px">${escapeHTML(row.content)}</textarea>
+        </div>
+        <div class="field">
+          <label>Path Gambar</label>
+          <input name="image_path" value="${escapeHTML(row.image_path)}">
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select name="status">
+            <option value="draft" ${row.status==="draft"?"selected":""}>Draft</option>
+            <option value="published" ${row.status==="published"?"selected":""}>Published</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-gold">Simpan Berita</button>
+          <button type="button" class="btn btn-dark" onclick="navigate('news')">Batal</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  $("newsForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+    const news = Object.fromEntries(new FormData(event.target));
+
+    try{
+      await api(id ? "news_update" : "news_create",id ? {id,news} : {news});
+      notify("Berita berhasil disimpan.");
+      navigate("news");
+    }catch(error){
+      notify(error.message);
+    }
+  });
+}
+
+async function deleteNews(id){
+  if(!confirm("Hapus berita ini?")) return;
+
+  try{
+    await api("news_delete",{id});
+    notify("Berita dihapus.");
+    navigate("news");
+  }catch(error){
+    notify(error.message);
+  }
+}
+
+async function renderAdmins(){
+  const result = await api("admins_list");
+  const rows = rowsFrom(result);
+
+  $("content").innerHTML = `
+    ${pageHead("Admin Users","Daftar akun yang memiliki akses administrasi.")}
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>USERNAME</th><th>ROLE</th><th>STATUS</th><th>AKSI</th></tr></thead>
+          <tbody>
+            ${rows.length ? rows.map(row=>`
+              <tr>
+                <td><b>${escapeHTML(row.username)}</b></td>
+                <td>${escapeHTML(row.role)}</td>
+                <td><span class="badge ${row.is_active ? "green" : "red"}">${row.is_active ? "Aktif" : "Nonaktif"}</span></td>
+                <td>
+                  <button class="btn btn-dark small-btn" onclick="toggleAdmin('${row.id}',${!row.is_active})">
+                    ${row.is_active ? "Nonaktifkan" : "Aktifkan"}
+                  </button>
+                </td>
+              </tr>
+            `).join("") : '<tr><td colspan="4" class="empty">Tidak ada data admin.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+async function toggleAdmin(id,is_active){
+  if(!confirm("Ubah status akun admin ini?")) return;
+
+  try{
+    await api("admin_toggle",{id,is_active});
+    notify("Status admin diperbarui.");
+    navigate("admins");
+  }catch(error){
+    notify(error.message);
+  }
+}
+
+async function renderSettings(){
+  const result = await api("settings_list");
+  const rows = rowsFrom(result);
+
+  $("content").innerHTML = `
+    ${pageHead("Pengaturan","Kelola konfigurasi website EWN.")}
+    <div class="panel">
+      <form id="settingForm">
+        <div class="field">
+          <label>Setting Key</label>
+          <input name="setting_key" placeholder="contoh: site_title" required>
+        </div>
+        <div class="field">
+          <label>Setting Value (JSON)</label>
+          <textarea name="setting_value" placeholder='{"value":"Era of World Nations"}' required></textarea>
+        </div>
+        <button class="btn btn-gold">Simpan Pengaturan</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h3 class="panel-title">Pengaturan Tersimpan</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>KEY</th><th>VALUE</th><th>UPDATED</th></tr></thead>
+          <tbody>
+            ${rows.length ? rows.map(row=>`
+              <tr>
+                <td>${escapeHTML(row.setting_key)}</td>
+                <td>${escapeHTML(JSON.stringify(row.setting_value))}</td>
+                <td>${escapeHTML(row.updated_at ? new Date(row.updated_at).toLocaleString("id-ID") : "-")}</td>
+              </tr>
+            `).join("") : '<tr><td colspan="3" class="empty">Belum ada pengaturan.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  $("settingForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+    const form = Object.fromEntries(new FormData(event.target));
+
+    try{
+      const value = JSON.parse(form.setting_value);
+      await api("setting_upsert",{
+        setting_key:form.setting_key,
+        setting_value:value
+      });
+      notify("Pengaturan berhasil disimpan.");
+      navigate("settings");
+    }catch(error){
+      notify(error instanceof SyntaxError ? "Format JSON tidak valid." : error.message);
+    }
+  });
+}
+
+async function renderLogs(){
+  const result = await api("logs_list");
+  const rows = rowsFrom(result);
+
+  $("content").innerHTML = `
+    ${pageHead("Activity Logs","Riwayat aktivitas administrator.")}
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>AKTIVITAS</th><th>DETAIL</th><th>WAKTU</th></tr></thead>
+          <tbody>
+            ${rows.length ? rows.map(row=>`
+              <tr>
+                <td><b>${escapeHTML(row.action)}</b></td>
+                <td>${escapeHTML(JSON.stringify(row.details || {}))}</td>
+                <td>${escapeHTML(row.created_at ? new Date(row.created_at).toLocaleString("id-ID") : "-")}</td>
+              </tr>
+            `).join("") : '<tr><td colspan="3" class="empty">Belum ada aktivitas.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+async function checkSession(){
+  if(!token){
+    showLogin();
+    return;
+  }
+
+  try{
+    const result = await api("dashboard");
+    currentAdmin = result.admin || currentAdmin || {
+      username:"Administrator",
+      role:"admin"
+    };
+    showApp(currentAdmin);
+  }catch(error){
+    token = "";
+    sessionStorage.removeItem("ewn_admin_token");
+    showLogin();
+  }
+}
+
+checkSession();
+</script>
+</body>
+</html>
+
