@@ -8,39 +8,24 @@
 <title>Admin Room — Era of World Nations</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#090909;
-  --panel:#111;
-  --panel2:#151515;
-  --gold:#c9a45c;
-  --gold2:#e6c98b;
-  --text:#f3f0e9;
-  --muted:#858585;
-  --line:rgba(201,164,92,.16);
-}
+:root{--bg:#090909;--panel:#111;--panel2:#151515;--gold:#c9a45c;--gold2:#e6c98b;--text:#f3f0e9;--muted:#858585;--line:rgba(201,164,92,.16)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+#authGate{position:fixed;inset:0;z-index:99999;background:#090909;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:var(--gold);font-size:11px;letter-spacing:2px}
+#authGate.hidden{display:none}
+.auth-spinner{width:40px;height:40px;border:2px solid #333;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .layout{display:flex;min-height:100vh}
-.sidebar{
-  width:250px;position:fixed;inset:0 auto 0 0;
-  background:#0d0d0d;border-right:1px solid var(--line);
-  padding:25px 17px;display:flex;flex-direction:column;
-  z-index:20;transition:.3s;
-}
+.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:#0d0d0d;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;z-index:20;transition:.3s}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px;border-bottom:1px solid var(--line)}
 .brand-mark{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font:24px 'Playfair Display'}
 .brand-name{font-size:12px;font-weight:800;letter-spacing:1px}
 .brand-sub{font-size:9px;color:var(--gold);letter-spacing:2px;margin-top:4px}
 .nav-label{font-size:9px;letter-spacing:2px;color:#666;padding:24px 10px 10px}
 .nav{display:flex;flex-direction:column;gap:5px}
-.nav button{
-  display:flex;align-items:center;gap:12px;width:100%;
-  border:1px solid transparent;background:transparent;color:#999;
-  padding:12px 11px;text-align:left;font-size:12px;border-radius:3px;
-  transition:.2s;
-}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent;background:transparent;color:#999;padding:12px 11px;text-align:left;font-size:12px;border-radius:3px;transition:.2s}
 .nav button:hover,.nav button.active{background:rgba(201,164,92,.09);border-color:var(--line);color:var(--gold2)}
 .nav-icon{width:17px;text-align:center;font-size:15px}
 .sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:17px}
@@ -79,10 +64,7 @@ h1{font:29px 'Playfair Display',serif;margin-top:9px}
 .panel-sub{font-size:10px;color:var(--muted);margin-top:4px}
 .panel-body{padding:18px}
 .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.quick{
-  background:#151515;border:1px solid var(--line);padding:17px;
-  text-align:left;color:var(--text);transition:.2s;
-}
+.quick{background:#151515;border:1px solid var(--line);padding:17px;text-align:left;color:var(--text);transition:.2s}
 .quick:hover{border-color:var(--gold);background:#1a1813}
 .quick span{display:block;color:var(--gold);font-size:20px;margin-bottom:12px}
 .quick strong{font-size:11px}
@@ -100,10 +82,7 @@ td{padding:14px 13px;border-bottom:1px solid rgba(255,255,255,.045);font-size:11
 .field{display:flex;flex-direction:column;gap:8px}
 .field.full{grid-column:1/-1}
 .field label{font-size:10px;color:#bbb}
-.field input,.field textarea,.field select{
-  width:100%;background:#090909;border:1px solid #333;
-  padding:12px;color:white;outline:none;font-size:11px;border-radius:0;
-}
+.field input,.field textarea,.field select{width:100%;background:#090909;border:1px solid #333;padding:12px;color:white;outline:none;font-size:11px;border-radius:0}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
 .field textarea{min-height:110px;resize:vertical}
 .control-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -141,18 +120,19 @@ h1{font-size:25px}
 </head>
 <body>
 
+<div id="authGate">
+  <div class="auth-spinner"></div>
+  <div id="authMessage">VERIFYING ADMIN ACCESS</div>
+</div>
+
 <div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
 
 <div class="layout">
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <div class="brand-mark">E</div>
-    <div>
-      <div class="brand-name">WORLD NATIONS</div>
-      <div class="brand-sub">ADMINISTRATION</div>
-    </div>
+    <div><div class="brand-name">WORLD NATIONS</div><div class="brand-sub">ADMINISTRATION</div></div>
   </div>
-
   <div class="nav-label">MAIN MENU</div>
   <nav class="nav">
     <button class="active" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
@@ -161,21 +141,16 @@ h1{font-size:25px}
     <button data-page="news"><span class="nav-icon">▧</span> News Management</button>
     <button data-page="members"><span class="nav-icon">♙</span> Members</button>
   </nav>
-
   <div class="nav-label">SYSTEM</div>
   <nav class="nav">
     <button data-page="settings"><span class="nav-icon">⚙</span> Website Control</button>
     <button data-page="admins"><span class="nav-icon">♜</span> Admin Management</button>
     <button data-page="logs"><span class="nav-icon">≡</span> Activity Logs</button>
   </nav>
-
   <div class="sidebar-bottom">
     <div class="admin-profile">
       <div class="avatar">A</div>
-      <div>
-        <div class="profile-name">EWN Administrator</div>
-        <div class="profile-role">ADMIN ROOM</div>
-      </div>
+      <div><div class="profile-name">EWN Administrator</div><div class="profile-role">ADMIN ROOM</div></div>
     </div>
     <button class="logout" id="logoutButton">↗ LOG OUT</button>
   </div>
@@ -194,72 +169,50 @@ h1{font-size:25px}
 </header>
 
 <div class="content">
-
 <section class="section active" id="dashboard">
-  <div class="welcome">
-    <div class="eyebrow">ADMINISTRATIVE OVERVIEW</div>
-    <h1>Welcome to Admin Room.</h1>
-    <p>Pusat kendali dan pengelolaan Era of World Nations.</p>
-  </div>
-
-  <div class="notice">
-    Dashboard ini masih dalam tahap integrasi. Angka dan data akan ditampilkan setelah Supabase terhubung.
-  </div>
-
+  <div class="welcome"><div class="eyebrow">ADMINISTRATIVE OVERVIEW</div><h1>Welcome to Admin Room.</h1><p>Pusat kendali dan pengelolaan Era of World Nations.</p></div>
+  <div class="notice">Dashboard ini masih dalam tahap integrasi. Angka dan data akan ditampilkan setelah Supabase terhubung.</div>
   <div class="stats">
     <div class="stat"><div class="stat-head"><span class="stat-label">TOTAL COUNTRIES</span><span class="stat-icon">◎</span></div><div class="stat-number" id="countryCount">—</div><div class="stat-foot">Negara terdaftar</div></div>
     <div class="stat"><div class="stat-head"><span class="stat-label">PENDING REQUESTS</span><span class="stat-icon">▤</span></div><div class="stat-number" id="pendingCount">—</div><div class="stat-foot">Menunggu pemeriksaan</div></div>
     <div class="stat"><div class="stat-head"><span class="stat-label">PUBLISHED NEWS</span><span class="stat-icon">▧</span></div><div class="stat-number" id="newsCount">—</div><div class="stat-foot">Berita dipublikasikan</div></div>
     <div class="stat"><div class="stat-head"><span class="stat-label">ADMINISTRATORS</span><span class="stat-icon">♜</span></div><div class="stat-number" id="adminCount">—</div><div class="stat-foot">Administrator terdaftar</div></div>
   </div>
-
   <div class="panel">
     <div class="panel-head"><div><div class="panel-title">QUICK ACCESS</div><div class="panel-sub">Akses cepat ke pengelolaan website</div></div></div>
-    <div class="panel-body">
-      <div class="quick-grid">
-        <button class="quick" onclick="showPage('registrations')"><span>▤</span><strong>Review Registrations</strong><small>Periksa pendaftaran baru</small></button>
-        <button class="quick" onclick="showPage('countries')"><span>◎</span><strong>Manage Countries</strong><small>Kelola direktori negara</small></button>
-        <button class="quick" onclick="showPage('news')"><span>▧</span><strong>Publish News</strong><small>Kelola informasi EWN</small></button>
-      </div>
-    </div>
+    <div class="panel-body"><div class="quick-grid">
+      <button class="quick" onclick="showPage('registrations')"><span>▤</span><strong>Review Registrations</strong><small>Periksa pendaftaran baru</small></button>
+      <button class="quick" onclick="showPage('countries')"><span>◎</span><strong>Manage Countries</strong><small>Kelola direktori negara</small></button>
+      <button class="quick" onclick="showPage('news')"><span>▧</span><strong>Publish News</strong><small>Kelola informasi EWN</small></button>
+    </div></div>
   </div>
-
-  <div class="panel">
-    <div class="panel-head"><div><div class="panel-title">RECENT ACTIVITY</div><div class="panel-sub">Aktivitas administratif terbaru</div></div></div>
-    <div class="empty">Belum ada data aktivitas. Hubungkan Supabase untuk mulai mencatat aktivitas.</div>
-  </div>
+  <div class="panel"><div class="panel-head"><div><div class="panel-title">RECENT ACTIVITY</div><div class="panel-sub">Aktivitas administratif terbaru</div></div></div><div class="empty">Belum ada data aktivitas. Hubungkan Supabase untuk mulai mencatat aktivitas.</div></div>
 </section>
 
 <section class="section" id="countries">
   <div class="welcome"><div class="eyebrow">DIRECTORY CONTROL</div><h1>Country Management</h1><p>Kelola seluruh negara resmi EWN.</p></div>
   <div class="panel">
-    <div class="panel-head"><div><div class="panel-title">COUNTRY DIRECTORY</div><div class="panel-sub">Data negara yang telah disetujui</div></div><button class="btn" onclick="showNotice('Fitur tambah negara akan aktif setelah Supabase dihubungkan.')">+ ADD COUNTRY</button></div>
+    <div class="panel-head"><div><div class="panel-title">COUNTRY DIRECTORY</div><div class="panel-sub">Data negara yang telah disetujui</div></div><button class="btn" onclick="showNotice('Fitur tambah negara belum diaktifkan.')">+ ADD COUNTRY</button></div>
     <div class="table-wrap"><table><thead><tr><th>COUNTRY</th><th>CAPITAL</th><th>CONTINENT</th><th>STATUS</th></tr></thead><tbody><tr><td colspan="4" class="empty">Database belum terhubung.</td></tr></tbody></table></div>
   </div>
 </section>
 
 <section class="section" id="registrations">
   <div class="welcome"><div class="eyebrow">APPLICATION CONTROL</div><h1>Registrations</h1><p>Periksa permohonan keanggotaan negara.</p></div>
-  <div class="panel">
-    <div class="panel-head"><div><div class="panel-title">REGISTRATION REQUESTS</div><div class="panel-sub">Daftar permohonan yang masuk</div></div></div>
-    <div class="table-wrap"><table><thead><tr><th>COUNTRY</th><th>APPLICANT</th><th>DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody><tr><td colspan="5" class="empty">Belum ada data. Supabase belum terhubung.</td></tr></tbody></table></div>
-  </div>
+  <div class="panel"><div class="panel-head"><div><div class="panel-title">REGISTRATION REQUESTS</div><div class="panel-sub">Daftar permohonan yang masuk</div></div></div>
+  <div class="table-wrap"><table><thead><tr><th>COUNTRY</th><th>APPLICANT</th><th>DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody><tr><td colspan="5" class="empty">Belum ada data. Supabase belum terhubung.</td></tr></tbody></table></div></div>
 </section>
 
 <section class="section" id="news">
   <div class="welcome"><div class="eyebrow">PUBLICATION CENTER</div><h1>News Management</h1><p>Kelola berita dan pengumuman resmi EWN.</p></div>
-  <div class="panel">
-    <div class="panel-head"><div><div class="panel-title">CREATE NEWS</div><div class="panel-sub">Formulir pembuatan berita</div></div></div>
-    <div class="panel-body">
-      <form id="newsForm" class="form-grid">
-        <div class="field full"><label>NEWS TITLE</label><input id="newsTitle" required placeholder="Judul berita"></div>
-        <div class="field full"><label>NEWS CONTENT</label><textarea id="newsContent" required placeholder="Tulis isi berita..."></textarea></div>
-        <div class="field"><label>PUBLICATION STATUS</label><select id="newsStatus"><option value="draft">Draft</option><option value="published">Published</option></select></div>
-        <div class="field"><label>IMAGE URL (OPTIONAL)</label><input id="newsImage" placeholder="https://..."></div>
-        <div class="field full"><button class="btn" type="submit">SAVE NEWS</button></div>
-      </form>
-    </div>
-  </div>
+  <div class="panel"><div class="panel-head"><div><div class="panel-title">CREATE NEWS</div><div class="panel-sub">Formulir pembuatan berita</div></div></div>
+  <div class="panel-body"><form id="newsForm" class="form-grid">
+    <div class="field full"><label>NEWS TITLE</label><input id="newsTitle" required placeholder="Judul berita"></div>
+    <div class="field full"><label>NEWS CONTENT</label><textarea id="newsContent" required placeholder="Tulis isi berita..."></textarea></div>
+    <div class="field"><label>PUBLICATION STATUS</label><select id="newsStatus"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+    <div class="field"><label>IMAGE URL (OPTIONAL)</label><input id="newsImage" placeholder="https://..."></div>
+    <div class="field full"><button class="btn" type="submit">SAVE NEWS</button></div>
+  </form></div></div>
   <div class="panel"><div class="panel-head"><div class="panel-title">PUBLISHED ARTICLES</div></div><div class="empty">Database belum terhubung.</div></div>
 </section>
 
@@ -270,14 +223,11 @@ h1{font-size:25px}
 
 <section class="section" id="settings">
   <div class="welcome"><div class="eyebrow">SYSTEM CONFIGURATION</div><h1>Website Control</h1><p>Pengaturan operasional website EWN.</p></div>
-  <div class="panel">
-    <div class="panel-head"><div class="panel-title">GENERAL SETTINGS</div></div>
-    <div class="panel-body">
-      <div class="control-row"><div><div class="control-name">Website Status</div><div class="control-desc">Mengatur status operasional website.</div></div><span class="status">NOT CONNECTED</span></div>
-      <div class="control-row"><div><div class="control-name">Country Registration</div><div class="control-desc">Membuka atau menutup pendaftaran negara.</div></div><span class="status">NOT CONNECTED</span></div>
-      <div class="control-row"><div><div class="control-name">Maintenance Mode</div><div class="control-desc">Mengaktifkan halaman pemeliharaan.</div></div><span class="status">NOT CONNECTED</span></div>
-    </div>
-  </div>
+  <div class="panel"><div class="panel-head"><div class="panel-title">GENERAL SETTINGS</div></div><div class="panel-body">
+    <div class="control-row"><div><div class="control-name">Website Status</div><div class="control-desc">Mengatur status operasional website.</div></div><span class="status">NOT CONNECTED</span></div>
+    <div class="control-row"><div><div class="control-name">Country Registration</div><div class="control-desc">Membuka atau menutup pendaftaran negara.</div></div><span class="status">NOT CONNECTED</span></div>
+    <div class="control-row"><div><div class="control-name">Maintenance Mode</div><div class="control-desc">Mengaktifkan halaman pemeliharaan.</div></div><span class="status">NOT CONNECTED</span></div>
+  </div></div>
 </section>
 
 <section class="section" id="admins">
@@ -291,16 +241,75 @@ h1{font-size:25px}
   <div class="panel"><div class="panel-head"><div class="panel-title">SYSTEM ACTIVITY</div></div><div class="empty">Belum ada catatan aktivitas.</div></div>
 </section>
 
-<footer>
-  OFFICIAL ADMINISTRATION SYSTEM<br>
-  Created by Chris — Founder & Owner of Era of World Nations.
-</footer>
-
+<footer>OFFICIAL ADMINISTRATION SYSTEM<br>Created by Chris — Founder & Owner of Era of World Nations.</footer>
 </div>
 </main>
 </div>
 
 <script>
+const SUPABASE_URL="https://zyjilijnhhaaezlieduo.supabase.co";
+const SUPABASE_KEY="sb_publishable_54hAtt9VSX14VWZ-uQO6Fw__NRqe8Tk";
+const FUNCTION_URL=SUPABASE_URL+"/functions/v1/quick-function";
+const TOKEN_KEY="ewn_admin_token";
+
+const authGate=document.getElementById("authGate");
+const authMessage=document.getElementById("authMessage");
+
+async function verifyAdminSession(){
+  const token=sessionStorage.getItem(TOKEN_KEY);
+
+  if(!token){
+    window.location.replace("admin-login.html");
+    return;
+  }
+
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),10000);
+
+  try{
+    const response=await fetch(FUNCTION_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_KEY,
+        "Authorization":"Bearer "+token
+      },
+      body:JSON.stringify({action:"verify"}),
+      signal:controller.signal
+    });
+
+    const raw=await response.text();
+    let result;
+
+    try{
+      result=JSON.parse(raw);
+    }catch{
+      throw new Error("Respons verifikasi server tidak valid.");
+    }
+
+    if(!response.ok||!result.success){
+      throw new Error(result.message||"Sesi admin tidak valid.");
+    }
+
+    authGate.classList.add("hidden");
+
+  }catch(error){
+    console.error("EWN authentication:",error);
+    sessionStorage.removeItem(TOKEN_KEY);
+
+    authMessage.textContent=error.name==="AbortError"
+      ?"CONNECTION TIMEOUT"
+      :"VERIFICATION FAILED";
+
+    setTimeout(()=>{
+      window.location.replace("admin-login.html");
+    },1500);
+
+  }finally{
+    clearTimeout(timeout);
+  }
+}
+
 const pageNames={
 dashboard:"Dashboard",
 countries:"Country Management",
@@ -315,11 +324,15 @@ logs:"Activity Logs"
 function showPage(page){
   document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+
   const target=document.getElementById(page);
   if(!target)return;
+
   target.classList.add("active");
+
   const nav=document.querySelector('[data-page="'+page+'"]');
   if(nav)nav.classList.add("active");
+
   document.getElementById("topTitle").textContent=pageNames[page]||"Admin Room";
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("overlay").classList.remove("show");
@@ -339,19 +352,4 @@ function showNotice(text){
   alert(text);
 }
 
-document.getElementById("currentDate").textContent=
-new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short",year:"numeric"}).format(new Date());
-
-document.getElementById("newsForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  alert("Supabase belum dihubungkan. Berita belum disimpan.");
-});
-
-document.getElementById("logoutButton").addEventListener("click",()=>{
-  alert("Sistem autentikasi belum dihubungkan. Tombol keluar belum aktif.");
-});
-</script>
-
-</body>
-  </html>
-  
+document.getElementById("currentDate").text
