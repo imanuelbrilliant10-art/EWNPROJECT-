@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,7 +7,7 @@
 <title>Admin Room — Era of World Nations</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090909;--panel:#111;--panel2:#171717;--gold:#c9a45c;--gold2:#e3c17c;--text:#eeeae1;--muted:#888;--line:#292929;--red:#d96b6b;--green:#75b98b}
+:root{--bg:#090909;--panel:#111;--gold:#c9a45c;--gold2:#e3c17c;--text:#eeeae1;--muted:#888;--line:#292929;--red:#d96b6b;--green:#75b98b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
 button,input,textarea,select{font:inherit}
@@ -29,6 +28,7 @@ button{cursor:pointer}
 .btn-gold:hover{background:var(--gold2)}
 .btn-dark{background:#242424;color:#eee;border:1px solid #383838}
 .btn-danger{background:#3a1919;color:#f1aaaa;border:1px solid #653030}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .login-card .btn{width:100%;margin-top:8px}
 .error{color:#e58b8b;font-size:12px;margin-top:12px;min-height:18px;text-align:center}
 .login-foot{text-align:center;color:#555;font-size:11px;margin-top:25px}
@@ -81,58 +81,55 @@ tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body>
-
 <section id="loginScreen" class="login-screen">
-  <div class="login-card">
-    <div class="logo">EWN</div>
-    <h1>Admin Room</h1>
-    <div class="sub">ERA OF WORLD NATIONS</div>
-    <form id="loginForm">
-      <div class="field">
-        <label>ADMIN PASSWORD</label>
-        <input id="loginPassword" type="password" placeholder="Masukkan password admin" autocomplete="current-password" required>
-      </div>
-      <button id="loginButton" class="btn btn-gold" type="submit">Masuk ke Dashboard</button>
-      <div id="loginError" class="error"></div>
-    </form>
-    <div class="login-foot">AUTHORIZED PERSONNEL ONLY · EWN</div>
-  </div>
+<div class="login-card">
+<div class="logo">EWN</div>
+<h1>Admin Room</h1>
+<div class="sub">ERA OF WORLD NATIONS</div>
+<form id="loginForm">
+<div class="field">
+<label>ADMIN PASSWORD</label>
+<input id="loginPassword" type="password" placeholder="Masukkan password admin" autocomplete="current-password" required>
+</div>
+<button id="loginButton" class="btn btn-gold" type="submit">Masuk ke Dashboard</button>
+<div id="loginError" class="error"></div>
+</form>
+<div class="login-foot">AUTHORIZED PERSONNEL ONLY · EWN</div>
+</div>
 </section>
 
 <div id="app" class="app hidden">
-  <aside id="sidebar" class="sidebar">
-    <div class="brand">
-      <div class="brand-mark">E</div>
-      <div><div class="brand-name">EWN Control</div><div class="brand-small">ADMINISTRATION</div></div>
-    </div>
-    <div class="nav-label">MAIN MENU</div>
-    <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">◈</span> Dashboard</button>
-    <button class="nav-btn" data-page="countries"><span class="nav-icon">◎</span> Data Negara</button>
-    <button class="nav-btn" data-page="registrations"><span class="nav-icon">▤</span> Registrasi</button>
-    <button class="nav-btn" data-page="news"><span class="nav-icon">▧</span> Berita</button>
-    <div class="nav-label">SYSTEM</div>
-    <button class="nav-btn" data-page="admins"><span class="nav-icon">♙</span> Admin Users</button>
-    <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span> Pengaturan</button>
-    <button class="nav-btn" data-page="logs"><span class="nav-icon">◷</span> Activity Logs</button>
-    <div class="sidebar-bottom">
-      <div class="admin-label">SIGNED IN AS</div>
-      <div id="sidebarAdmin" class="admin-name">Administrator</div>
-      <button id="logoutButton" class="btn btn-dark" style="width:100%">Keluar</button>
-    </div>
-  </aside>
+<aside id="sidebar" class="sidebar">
+<div class="brand">
+<div class="brand-mark">E</div>
+<div><div class="brand-name">EWN Control</div><div class="brand-small">ADMINISTRATION</div></div>
+</div>
+<div class="nav-label">MAIN MENU</div>
+<button class="nav-btn active" data-page="dashboard">◈ Dashboard</button>
+<button class="nav-btn" data-page="countries">◎ Data Negara</button>
+<button class="nav-btn" data-page="registrations">▤ Registrasi</button>
+<button class="nav-btn" data-page="news">▧ Berita</button>
+<div class="nav-label">SYSTEM</div>
+<button class="nav-btn" data-page="admins">♙ Admin Users</button>
+<button class="nav-btn" data-page="settings">⚙ Pengaturan</button>
+<button class="nav-btn" data-page="logs">◷ Activity Logs</button>
+<div class="sidebar-bottom">
+<div class="admin-label">SIGNED IN AS</div>
+<div id="sidebarAdmin" class="admin-name">Administrator</div>
+<button id="logoutButton" class="btn btn-dark" style="width:100%">Keluar</button>
+</div>
+</aside>
 
-  <main class="main">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:13px">
-        <button id="menuButton" class="btn btn-dark mobile-menu">☰</button>
-        <div id="topTitle" class="top-title">Dashboard</div>
-      </div>
-      <div class="top-right"><span class="status-dot"></span><span style="font-size:11px;color:#aaa">System Online</span></div>
-    </header>
-    <div id="content" class="content">
-      <div class="empty">Memuat dashboard...</div>
-    </div>
-  </main>
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:13px">
+<button id="menuButton" class="btn btn-dark mobile-menu">☰</button>
+<div id="topTitle" class="top-title">Dashboard</div>
+</div>
+<div class="top-right"><span class="status-dot"></span><span style="font-size:11px;color:#aaa">System Online</span></div>
+</header>
+<div id="content" class="content"><div class="empty">Memuat dashboard...</div></div>
+</main>
 </div>
 
 <div id="toast" class="toast hidden"></div>
@@ -140,485 +137,222 @@ tr:last-child td{border-bottom:0}
 <script>
 const SUPABASE_URL = "https://zyjilijnhhaaezlieduo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_54hAtt9VSX14VWZ-uQO6Fw__NRqe8Tk";
-const API_URL = SUPABASE_URL + "/functions/v1/quick-function";
+const API_URL = SUPABASE_URL + "/functions/v1/admin-login";
 
 let token = sessionStorage.getItem("ewn_admin_token") || "";
 let currentAdmin = null;
-let currentPage = "dashboard";
 let cache = {};
 
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function notify(message){
-  $("toast").textContent = message;
-  $("toast").classList.remove("hidden");
-  clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(()=>$("toast").classList.add("hidden"),3200);
+$("toast").textContent = message;
+$("toast").classList.remove("hidden");
+clearTimeout(window.toastTimer);
+window.toastTimer = setTimeout(()=>$("toast").classList.add("hidden"),3200);
 }
 
 async function api(action,data={}){
-  const headers = {
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_KEY
-  };
-  if(token) headers.Authorization = "Bearer " + token;
-
-  let response;
-  try{
-    response = await fetch(API_URL,{
-      method:"POST",
-      headers,
-      body:JSON.stringify({action,...data})
-    });
-  }catch(error){
-    throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet.");
-  }
-
-  let result;
-  try{
-    result = await response.json();
-  }catch(error){
-    throw new Error("Server memberikan respons yang tidak valid.");
-  }
-
-  if(!response.ok || result.success === false){
-    throw new Error(result.message || result.error || "Permintaan gagal ("+response.status+")");
-  }
-  return result;
+const headers = {"Content-Type":"application/json","apikey":SUPABASE_KEY};
+if(token) headers.Authorization = "Bearer " + token;
+let response;
+try{
+response = await fetch(API_URL,{method:"POST",headers,body:JSON.stringify({action,...data})});
+}catch(error){
+throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet.");
+}
+let result;
+try{result = await response.json();}
+catch(error){throw new Error("Server memberikan respons yang tidak valid.");}
+if(!response.ok || result.success === false){
+throw new Error(result.message || result.error || "Permintaan gagal ("+response.status+")");
+}
+return result;
 }
 
 function showLogin(){
-  $("loginScreen").classList.remove("hidden");
-  $("app").classList.add("hidden");
+$("loginScreen").classList.remove("hidden");
+$("app").classList.add("hidden");
 }
 
 function showApp(admin){
-  currentAdmin = admin || currentAdmin || {username:"Administrator",role:"admin"};
-  $("loginScreen").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("sidebarAdmin").textContent = currentAdmin.username || "Administrator";
-  navigate("dashboard");
+currentAdmin = admin || currentAdmin || {username:"Administrator",role:"admin"};
+$("loginScreen").classList.add("hidden");
+$("app").classList.remove("hidden");
+$("sidebarAdmin").textContent = currentAdmin.username || "Administrator";
+navigate("dashboard");
 }
 
 $("loginForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const password = $("loginPassword").value.trim();
-  if(!password) return;
-
-  const button = $("loginButton");
-  button.disabled = true;
-  button.textContent = "Memverifikasi...";
-  $("loginError").textContent = "";
-
-  try{
-    const result = await api("login",{password});
-    if(!result.token) throw new Error("Login berhasil tetapi token tidak diterima server.");
-
-    token = result.token;
-    sessionStorage.setItem("ewn_admin_token",token);
-    currentAdmin = result.admin || {username:"Administrator",role:"admin"};
-    $("loginPassword").value = "";
-    showApp(currentAdmin);
-    notify("Berhasil masuk ke Admin Room.");
-  }catch(error){
-    $("loginError").textContent = error.message;
-  }finally{
-    button.disabled = false;
-    button.textContent = "Masuk ke Dashboard";
-  }
+event.preventDefault();
+const password = $("loginPassword").value;
+if(!password.trim()) return;
+const button = $("loginButton");
+button.disabled = true;
+button.textContent = "Memverifikasi...";
+$("loginError").textContent = "";
+try{
+const result = await api("login",{password});
+if(!result.token) throw new Error("Token login tidak diterima dari server.");
+token = result.token;
+sessionStorage.setItem("ewn_admin_token",token);
+currentAdmin = result.admin || {username:"Administrator",role:"admin"};
+$("loginPassword").value = "";
+showApp(currentAdmin);
+notify("Berhasil masuk ke Admin Room.");
+}catch(error){
+$("loginError").textContent = error.message;
+}finally{
+button.disabled = false;
+button.textContent = "Masuk ke Dashboard";
+}
 });
 
 async function logout(){
-  try{await api("logout");}catch(error){}
-  token = "";
-  currentAdmin = null;
-  sessionStorage.removeItem("ewn_admin_token");
-  showLogin();
-  notify("Kamu telah keluar.");
+try{await api("logout");}catch(error){}
+token = "";
+currentAdmin = null;
+sessionStorage.removeItem("ewn_admin_token");
+showLogin();
+notify("Kamu telah keluar.");
 }
 
 $("logoutButton").addEventListener("click",logout);
 $("menuButton").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
 
 document.querySelectorAll(".nav-btn").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll(".nav-btn").forEach(item=>item.classList.remove("active"));
-    button.classList.add("active");
-    $("sidebar").classList.remove("open");
-    navigate(button.dataset.page);
-  });
+button.addEventListener("click",()=>{
+document.querySelectorAll(".nav-btn").forEach(item=>item.classList.remove("active"));
+button.classList.add("active");
+$("sidebar").classList.remove("open");
+navigate(button.dataset.page);
+});
 });
 
-const titles = {
-  dashboard:"Dashboard",
-  countries:"Data Negara",
-  registrations:"Registrasi",
-  news:"Berita",
-  admins:"Admin Users",
-  settings:"Pengaturan",
-  logs:"Activity Logs"
-};
+const titles = {dashboard:"Dashboard",countries:"Data Negara",registrations:"Registrasi",news:"Berita",admins:"Admin Users",settings:"Pengaturan",logs:"Activity Logs"};
 
 async function navigate(page){
-  currentPage = page;
-  $("topTitle").textContent = titles[page] || "Admin Room";
-  $("content").innerHTML = '<div class="empty">Memuat data...</div>';
-
-  try{
-    if(page==="dashboard") await renderDashboard();
-    if(page==="countries") await renderCountries();
-    if(page==="registrations") await renderRegistrations();
-    if(page==="news") await renderNews();
-    if(page==="admins") await renderAdmins();
-    if(page==="settings") await renderSettings();
-    if(page==="logs") await renderLogs();
-  }catch(error){
-    $("content").innerHTML = `<div class="panel"><h3>Terjadi kesalahan</h3><p class="muted">${escapeHTML(error.message)}</p><button class="btn btn-dark" onclick="navigate('${page}')">Coba Lagi</button></div>`;
-    if(/session|token|unauthorized|expired/i.test(error.message)){
-      token="";
-      sessionStorage.removeItem("ewn_admin_token");
-      showLogin();
-    }
-  }
+$("topTitle").textContent = titles[page] || "Admin Room";
+$("content").innerHTML = '<div class="empty">Memuat data...</div>';
+try{
+if(page==="dashboard") await renderDashboard();
+if(page==="countries") await renderCountries();
+if(page==="registrations") await renderRegistrations();
+if(page==="news") await renderNews();
+if(page==="admins") await renderAdmins();
+if(page==="settings") await renderSettings();
+if(page==="logs") await renderLogs();
+}catch(error){
+$("content").innerHTML = `<div class="panel"><h3>Terjadi kesalahan</h3><p class="muted">${escapeHTML(error.message)}</p><button class="btn btn-dark" onclick="navigate('${page}')">Coba Lagi</button></div>`;
+if(/session|token|unauthorized|expired/i.test(error.message)){
+token = "";
+sessionStorage.removeItem("ewn_admin_token");
+showLogin();
+}
+}
 }
 
 function pageHead(title,description,button=""){
-  return `<div class="page-head"><div><h1>${title}</h1><p>${description}</p></div>${button}</div>`;
+return `<div class="page-head"><div><h1>${title}</h1><p>${description}</p></div>${button}</div>`;
 }
 
 function rowsFrom(result){
-  if(Array.isArray(result.data)) return result.data;
-  if(Array.isArray(result.data?.items)) return result.data.items;
-  if(Array.isArray(result.data?.rows)) return result.data.rows;
-  if(Array.isArray(result.items)) return result.items;
-  return [];
+if(Array.isArray(result.data)) return result.data;
+if(Array.isArray(result.data?.items)) return result.data.items;
+if(Array.isArray(result.data?.rows)) return result.data.rows;
+if(Array.isArray(result.items)) return result.items;
+return [];
 }
 
 async function renderDashboard(){
-  const result = await api("dashboard");
-  const data = result.data || {};
-  const stats = data.stats || data;
-  $("content").innerHTML = `
-    ${pageHead("Dashboard","Ringkasan aktivitas dan data Era of World Nations.")}
-    <div class="stats">
-      <div class="stat"><div class="stat-label">TOTAL NEGARA</div><div class="stat-value">${escapeHTML(stats.countries ?? 0)}</div></div>
-      <div class="stat"><div class="stat-label">REGISTRASI PENDING</div><div class="stat-value">${escapeHTML(stats.pending_registrations ?? 0)}</div></div>
-      <div class="stat"><div class="stat-label">TOTAL BERITA</div><div class="stat-value">${escapeHTML(stats.news ?? 0)}</div></div>
-      <div class="stat"><div class="stat-label">ADMIN AKTIF</div><div class="stat-value">${escapeHTML(stats.admins ?? 0)}</div></div>
-    </div>
-    <div class="panel"><h3 class="panel-title">EWN Administration</h3><p class="muted">Selamat datang di pusat administrasi Era of World Nations. Gunakan menu di sebelah kiri untuk mengelola data universe.</p></div>
-  `;
+const result = await api("dashboard");
+const stats = result.data?.stats || result.data || {};
+$("content").innerHTML = `
+${pageHead("Dashboard","Ringkasan aktivitas dan data Era of World Nations.")}
+<div class="stats">
+<div class="stat"><div class="stat-label">TOTAL NEGARA</div><div class="stat-value">${escapeHTML(stats.countries ?? 0)}</div></div>
+<div class="stat"><div class="stat-label">REGISTRASI PENDING</div><div class="stat-value">${escapeHTML(stats.pending_registrations ?? 0)}</div></div>
+<div class="stat"><div class="stat-label">TOTAL BERITA</div><div class="stat-value">${escapeHTML(stats.news ?? 0)}</div></div>
+<div class="stat"><div class="stat-label">ADMIN AKTIF</div><div class="stat-value">${escapeHTML(stats.admins ?? 0)}</div></div>
+</div>
+<div class="panel"><h3 class="panel-title">EWN Administration</h3><p class="muted">Selamat datang di pusat administrasi Era of World Nations. Gunakan menu di sebelah kiri untuk mengelola data universe.</p></div>`;
 }
 
 async function renderCountries(){
-  const result = await api("countries_list");
-  const rows = rowsFrom(result);
-  cache.countries = rows;
-  $("content").innerHTML = `
-    ${pageHead("Data Negara","Kelola seluruh negara yang terdaftar di universe EWN.",'<button class="btn btn-gold" onclick="countryForm()">+ Tambah Negara</button>')}
-    <div class="panel"><div class="table-wrap"><table><thead><tr><th>NEGARA</th><th>IBUKOTA</th><th>BENUA</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
-    ${rows.length ? rows.map(row=>`<tr><td><b>${escapeHTML(row.country_name)}</b></td><td>${escapeHTML(row.capital)}</td><td>${escapeHTML(row.continent)}</td><td><span class="badge">${escapeHTML(row.status)}</span></td><td><div class="actions"><button class="btn btn-dark small-btn" onclick="countryForm('${row.id}')">Edit</button><button class="btn btn-danger small-btn" onclick="deleteCountry('${row.id}')">Hapus</button></div></td></tr>`).join("") : '<tr><td colspan="5" class="empty">Belum ada data negara.</td></tr>'}
-    </tbody></table></div></div>
-  `;
+const result = await api("countries_list");
+const rows = rowsFrom(result);
+cache.countries = rows;
+$("content").innerHTML = `
+${pageHead("Data Negara","Kelola seluruh negara yang terdaftar di universe EWN.",'<button class="btn btn-gold" onclick="countryForm()">+ Tambah Negara</button>')}
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>NEGARA</th><th>IBUKOTA</th><th>BENUA</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
+${rows.length ? rows.map(row=>`<tr><td><b>${escapeHTML(row.country_name)}</b></td><td>${escapeHTML(row.capital)}</td><td>${escapeHTML(row.continent)}</td><td><span class="badge">${escapeHTML(row.status)}</span></td><td><div class="actions"><button class="btn btn-dark small-btn" onclick="countryForm('${row.id}')">Edit</button><button class="btn btn-danger small-btn" onclick="deleteCountry('${row.id}')">Hapus</button></div></td></tr>`).join("") : '<tr><td colspan="5" class="empty">Belum ada data negara.</td></tr>'}
+</tbody></table></div></div>`;
 }
 
 function countryForm(id=""){
-  const row = (cache.countries || []).find(item=>item.id===id) || {};
-  $("content").innerHTML = `
-    ${pageHead(id?"Edit Negara":"Tambah Negara","Lengkapi informasi negara.")}
-    <div class="panel">
-      <form id="countryForm" class="grid-two">
-        <div class="field"><label>Nama Negara</label><input name="country_name" value="${escapeHTML(row.country_name)}" required></div>
-        <div class="field"><label>Ibukota</label><input name="capital" value="${escapeHTML(row.capital)}" required></div>
-        <div class="field"><label>Benua</label><input name="continent" value="${escapeHTML(row.continent)}" required></div>
-        <div class="field"><label>Sistem Pemerintahan</label><input name="government_system" value="${escapeHTML(row.government_system)}"></div>
-        <div class="field"><label>Pemimpin</label><input name="leader" value="${escapeHTML(row.leader)}"></div>
-        <div class="field"><label>Populasi</label><input name="population" type="number" min="0" value="${escapeHTML(row.population)}"></div>
-        <div class="field"><label>Status</label><select name="status"><option value="published" ${row.status==="published"?"selected":""}>Published</option><option value="draft" ${row.status==="draft"?"selected":""}>Draft</option></select></div>
-        <div class="field"><label>Path Bendera</label><input name="flag_path" value="${escapeHTML(row.flag_path)}"></div>
-        <div class="field" style="grid-column:1/-1"><label>Deskripsi</label><textarea name="description">${escapeHTML(row.description)}</textarea></div>
-        <div class="form-actions" style="grid-column:1/-1"><button class="btn btn-gold" type="submit">Simpan Negara</button><button class="btn btn-dark" type="button" onclick="navigate('countries')">Batal</button></div>
-      </form>
-    </div>
-  `;
-  $("countryForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const form = Object.fromEntries(new FormData(event.target));
-    form.population = form.population ? Number(form.population) : null;
-    try{
-      await api(id?"country_update":"country_create",id?{id,country:form}:{country:form});
-      notify("Data negara berhasil disimpan.");
-      navigate("countries");
-    }catch(error){notify(error.message);}
-  });
+const row = (cache.countries || []).find(item=>item.id===id) || {};
+$("content").innerHTML = `
+${pageHead(id?"Edit Negara":"Tambah Negara","Lengkapi informasi negara.")}
+<div class="panel"><form id="countryForm" class="grid-two">
+<div class="field"><label>Nama Negara</label><input name="country_name" value="${escapeHTML(row.country_name)}" required></div>
+<div class="field"><label>Ibukota</label><input name="capital" value="${escapeHTML(row.capital)}" required></div>
+<div class="field"><label>Benua</label><input name="continent" value="${escapeHTML(row.continent)}" required></div>
+<div class="field"><label>Sistem Pemerintahan</label><input name="government_system" value="${escapeHTML(row.government_system)}"></div>
+<div class="field"><label>Pemimpin</label><input name="leader" value="${escapeHTML(row.leader)}"></div>
+<div class="field"><label>Populasi</label><input name="population" type="number" min="0" value="${escapeHTML(row.population)}"></div>
+<div class="field"><label>Status</label><select name="status"><option value="published" ${row.status==="published"?"selected":""}>Published</option><option value="draft" ${row.status==="draft"?"selected":""}>Draft</option></select></div>
+<div class="field"><label>Path Bendera</label><input name="flag_path" value="${escapeHTML(row.flag_path)}"></div>
+<div class="field" style="grid-column:1/-1"><label>Deskripsi</label><textarea name="description">${escapeHTML(row.description)}</textarea></div>
+<div class="form-actions" style="grid-column:1/-1"><button class="btn btn-gold" type="submit">Simpan Negara</button><button class="btn btn-dark" type="button" onclick="navigate('countries')">Batal</button></div>
+</form></div>`;
+$("countryForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const form = Object.fromEntries(new FormData(event.target));
+form.population = form.population ? Number(form.population) : null;
+try{
+await api(id?"country_update":"country_create",id?{id,country:form}:{country:form});
+notify("Data negara berhasil disimpan.");
+navigate("countries");
+}catch(error){notify(error.message);}
+});
 }
 
 async function deleteCountry(id){
-  if(!confirm("Yakin ingin menghapus negara ini?")) return;
-  try{await api("country_delete",{id});notify("Negara berhasil dihapus.");navigate("countries");}
-  catch(error){notify(error.message);}
+if(!confirm("Yakin ingin menghapus negara ini?")) return;
+try{await api("country_delete",{id});notify("Negara berhasil dihapus.");navigate("countries");}
+catch(error){notify(error.message);}
 }
 
 async function renderRegistrations(){
-  const result = await api("registrations_list");
-  const rows = rowsFrom(result);
-  cache.registrations = rows;
-  $("content").innerHTML = `
-    ${pageHead("Registrasi","Tinjau permohonan negara dari anggota EWN.")}
-    <div class="panel"><div class="table-wrap"><table><thead><tr><th>NEGARA</th><th>PENDAFTAR</th><th>KONTAK</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
-    ${rows.length?rows.map(row=>`<tr><td><b>${escapeHTML(row.country_name)}</b><div class="muted">${escapeHTML(row.capital)}</div></td><td>${escapeHTML(row.applicant_name)}</td><td>${escapeHTML(row.contact)}</td><td><span class="badge ${row.status==="approved"?"green":row.status==="rejected"?"red":""}">${escapeHTML(row.status)}</span></td><td><div class="actions"><button class="btn btn-dark small-btn" onclick="reviewRegistration('${row.id}','approved')">Terima</button><button class="btn btn-danger small-btn" onclick="reviewRegistration('${row.id}','rejected')">Tolak</button></div></td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada registrasi.</td></tr>'}
-    </tbody></table></div></div>
-  `;
+const result = await api("registrations_list");
+const rows = rowsFrom(result);
+cache.registrations = rows;
+$("content").innerHTML = `
+${pageHead("Registrasi","Tinjau permohonan negara dari anggota EWN.")}
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>NEGARA</th><th>PENDAFTAR</th><th>KONTAK</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
+${rows.length?rows.map(row=>`<tr><td><b>${escapeHTML(row.country_name)}</b><div class="muted">${escapeHTML(row.capital)}</div></td><td>${escapeHTML(row.applicant_name)}</td><td>${escapeHTML(row.contact)}</td><td><span class="badge ${row.status==="approved"?"green":row.status==="rejected"?"red":""}">${escapeHTML(row.status)}</span></td><td><div class="actions"><button class="btn btn-dark small-btn" onclick="reviewRegistration('${row.id}','approved')">Terima</button><button class="btn btn-danger small-btn" onclick="reviewRegistration('${row.id}','rejected')">Tolak</button></div></td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada registrasi.</td></tr>'}
+</tbody></table></div></div>`;
 }
 
 async function reviewRegistration(id,status){
-  const notes = prompt("Catatan admin (opsional):") || "";
-  try{
-    await api("registration_review",{id,status,notes});
-    notify("Status registrasi diperbarui.");
-    navigate("registrations");
-  }catch(error){notify(error.message);}
+const notes = prompt("Catatan admin (opsional):") || "";
+try{await api("registration_review",{id,status,notes});notify("Status registrasi diperbarui.");navigate("registrations");}
+catch(error){notify(error.message);}
 }
 
 async function renderNews(){
-  const result = await api("news_list");
-  const rows = rowsFrom(r
-esult);
-  cache.news = rows;
-
-  $("content").innerHTML = `
-    ${pageHead("Berita","Kelola publikasi dan informasi universe EWN.",'<button class="btn btn-gold" onclick="newsForm()">+ Tulis Berita</button>')}
-    <div class="panel">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>JUDUL</th><th>STATUS</th><th>TANGGAL</th><th>AKSI</th></tr></thead>
-          <tbody>
-            ${rows.length ? rows.map(row=>`
-              <tr>
-                <td><b>${escapeHTML(row.title)}</b></td>
-                <td><span class="badge">${escapeHTML(row.status)}</span></td>
-                <td>${escapeHTML(row.created_at ? new Date(row.created_at).toLocaleDateString("id-ID") : "-")}</td>
-                <td>
-                  <div class="actions">
-                    <button class="btn btn-dark small-btn" onclick="newsForm('${row.id}')">Edit</button>
-                    <button class="btn btn-danger small-btn" onclick="deleteNews('${row.id}')">Hapus</button>
-                  </div>
-                </td>
-              </tr>
-            `).join("") : '<tr><td colspan="4" class="empty">Belum ada berita.</td></tr>'}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
+const result = await api("news_list");
+const rows = rowsFrom(result);
+cache.news = rows;
+$("content").innerHTML = `
+${pageHead("Berita","Kelola publikasi dan informasi universe EWN.",'<button class="btn btn-gold" onclick="newsForm()">+ Tulis Berita</button>')}
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>JUDUL</th><th>STATUS</th><th>TANGGAL</th><th>AKSI</th></tr></thead><tbody>
+${rows.length?rows.map(row=>`<tr><td><b>${escapeHTML(row.title)}</b></td><td><span class="badge">${escapeHTML(row.status)}</span></td><td>${escapeHTML(row.created_at?new Date(row.created_at).toLocaleDateString("id-ID"):"-")}</td><td><div class="actions"><button class="btn btn-dark small-btn" onclick="newsForm('${row.id}')">Edit</button><button class="btn btn-danger small-btn" onclick="deleteNews('${row.id}')">Hapus</button></div></td></tr>`).join(""):'<tr><td colspan="4" class="empty">Belum ada berita.</td></tr>'}
+</tbody></table></div></div>`;
 }
 
 function newsForm(id=""){
-  const row = (cache.news || []).find(item=>item.id===id) || {};
-
-  $("content").innerHTML = `
-    ${pageHead(id ? "Edit Berita" : "Tulis Berita","Buat atau perbarui publikasi EWN.")}
-    <div class="panel">
-      <form id="newsForm">
-        <div class="field">
-          <label>Judul Berita</label>
-          <input name="title" value="${escapeHTML(row.title)}" required>
-        </div>
-        <div class="field">
-          <label>Isi Berita</label>
-          <textarea name="content" required style="min-height:230px">${escapeHTML(row.content)}</textarea>
-        </div>
-        <div class="field">
-          <label>Path Gambar</label>
-          <input name="image_path" value="${escapeHTML(row.image_path)}">
-        </div>
-        <div class="field">
-          <label>Status</label>
-          <select name="status">
-            <option value="draft" ${row.status==="draft"?"selected":""}>Draft</option>
-            <option value="published" ${row.status==="published"?"selected":""}>Published</option>
-          </select>
-        </div>
-        <div class="form-actions">
-          <button class="btn btn-gold">Simpan Berita</button>
-          <button type="button" class="btn btn-dark" onclick="navigate('news')">Batal</button>
-        </div>
-      </form>
-    </div>
-  `;
-
-  $("newsForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const news = Object.fromEntries(new FormData(event.target));
-
-    try{
-      await api(id ? "news_update" : "news_create",id ? {id,news} : {news});
-      notify("Berita berhasil disimpan.");
-      navigate("news");
-    }catch(error){
-      notify(error.message);
-    }
-  });
-}
-
-async function deleteNews(id){
-  if(!confirm("Hapus berita ini?")) return;
-
-  try{
-    await api("news_delete",{id});
-    notify("Berita dihapus.");
-    navigate("news");
-  }catch(error){
-    notify(error.message);
-  }
-}
-
-async function renderAdmins(){
-  const result = await api("admins_list");
-  const rows = rowsFrom(result);
-
-  $("content").innerHTML = `
-    ${pageHead("Admin Users","Daftar akun yang memiliki akses administrasi.")}
-    <div class="panel">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>USERNAME</th><th>ROLE</th><th>STATUS</th><th>AKSI</th></tr></thead>
-          <tbody>
-            ${rows.length ? rows.map(row=>`
-              <tr>
-                <td><b>${escapeHTML(row.username)}</b></td>
-                <td>${escapeHTML(row.role)}</td>
-                <td><span class="badge ${row.is_active ? "green" : "red"}">${row.is_active ? "Aktif" : "Nonaktif"}</span></td>
-                <td>
-                  <button class="btn btn-dark small-btn" onclick="toggleAdmin('${row.id}',${!row.is_active})">
-                    ${row.is_active ? "Nonaktifkan" : "Aktifkan"}
-                  </button>
-                </td>
-              </tr>
-            `).join("") : '<tr><td colspan="4" class="empty">Tidak ada data admin.</td></tr>'}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
-}
-
-async function toggleAdmin(id,is_active){
-  if(!confirm("Ubah status akun admin ini?")) return;
-
-  try{
-    await api("admin_toggle",{id,is_active});
-    notify("Status admin diperbarui.");
-    navigate("admins");
-  }catch(error){
-    notify(error.message);
-  }
-}
-
-async function renderSettings(){
-  const result = await api("settings_list");
-  const rows = rowsFrom(result);
-
-  $("content").innerHTML = `
-    ${pageHead("Pengaturan","Kelola konfigurasi website EWN.")}
-    <div class="panel">
-      <form id="settingForm">
-        <div class="field">
-          <label>Setting Key</label>
-          <input name="setting_key" placeholder="contoh: site_title" required>
-        </div>
-        <div class="field">
-          <label>Setting Value (JSON)</label>
-          <textarea name="setting_value" placeholder='{"value":"Era of World Nations"}' required></textarea>
-        </div>
-        <button class="btn btn-gold">Simpan Pengaturan</button>
-      </form>
-    </div>
-    <div class="panel">
-      <h3 class="panel-title">Pengaturan Tersimpan</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>KEY</th><th>VALUE</th><th>UPDATED</th></tr></thead>
-          <tbody>
-            ${rows.length ? rows.map(row=>`
-              <tr>
-                <td>${escapeHTML(row.setting_key)}</td>
-                <td>${escapeHTML(JSON.stringify(row.setting_value))}</td>
-                <td>${escapeHTML(row.updated_at ? new Date(row.updated_at).toLocaleString("id-ID") : "-")}</td>
-              </tr>
-            `).join("") : '<tr><td colspan="3" class="empty">Belum ada pengaturan.</td></tr>'}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
-
-  $("settingForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const form = Object.fromEntries(new FormData(event.target));
-
-    try{
-      const value = JSON.parse(form.setting_value);
-      await api("setting_upsert",{
-        setting_key:form.setting_key,
-        setting_value:value
-      });
-      notify("Pengaturan berhasil disimpan.");
-      navigate("settings");
-    }catch(error){
-      notify(error instanceof SyntaxError ? "Format JSON tidak valid." : error.message);
-    }
-  });
-}
-
-async function renderLogs(){
-  const result = await api("logs_list");
-  const rows = rowsFrom(result);
-
-  $("content").innerHTML = `
-    ${pageHead("Activity Logs","Riwayat aktivitas administrator.")}
-    <div class="panel">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>AKTIVITAS</th><th>DETAIL</th><th>WAKTU</th></tr></thead>
-          <tbody>
-            ${rows.length ? rows.map(row=>`
-              <tr>
-                <td><b>${escapeHTML(row.action)}</b></td>
-                <td>${escapeHTML(JSON.stringify(row.details || {}))}</td>
-                <td>${escapeHTML(row.created_at ? new Date(row.created_at).toLocaleString("id-ID") : "-")}</td>
-              </tr>
-            `).join("") : '<tr><td colspan="3" class="empty">Belum ada aktivitas.</td></tr>'}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
-}
-
-async function checkSession(){
-  if(!token){
-    showLogin();
-    return;
-  }
-
-  try{
-    const result = await api("dashboard");
-    currentAdmin = result.admin || currentAdmin || {
-      username:"Administrator",
-      role:"admin"
-    };
-    showApp(currentAdmin);
-  }catch(error){
-    token = "";
-    sessionStorage.removeItem("ewn_admin_token");
-    showLogin();
-  }
-}
-
-checkSession();
-</script>
-</body>
-</html>
-
+const row = (cache.news||[]).find(item=>item.id===id)||{};
+$("content").innerHTML = `
+${pageHead(id?"Edit Berita":"Tulis Berita","Buat atau perbarui publikasi EWN.")
